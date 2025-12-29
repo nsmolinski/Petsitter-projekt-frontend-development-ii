@@ -1,0 +1,7 @@
+{
+  "users": [],
+  "pets": [
+    { "id": 1, "name": "Burek", "type": "dog" },
+    { "id": 2, "name": "Mruczek", "type": "cat" }
+  ]
+}
