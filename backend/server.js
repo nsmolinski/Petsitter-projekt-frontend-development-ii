@@ -8,8 +8,7 @@ app.db = router.db
 
 const rules = auth.rewriter({
   users: 600,
-  pets: 644,
-  ads: 644
+  listings: 664
 });
 app.use(rules)
 app.use(auth)
