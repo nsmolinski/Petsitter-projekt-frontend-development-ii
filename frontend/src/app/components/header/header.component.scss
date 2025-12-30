@@ -9,7 +9,7 @@ header {
   padding: clamp(8px, 1vw, 15px);
   font-size: clamp(1rem, 2vw, 1.5rem);
   font-weight: 600;
-  background-color: $header-bg-color;
+  background: $header-bg-color;
   min-height: clamp(50px, 8vh, 80px);
   z-index: 100;
 }
