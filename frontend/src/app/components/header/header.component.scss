@@ -1,11 +1,4 @@
-:host {
-  --header-bg-color: #A8D5BA;
-  --header-link-color: #000000;
-  --header-padding-mobile: 8px;
-  --header-padding-desktop: 15px;
-  --header-gap-mobile: 8px;
-  --header-gap-desktop: 20px;
-}
+@use '../../../../public/variables' as *;
 
 header {
   position: sticky;
@@ -13,17 +6,17 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(var(--header-padding-mobile), 1vw, var(--header-padding-desktop));
+  padding: clamp(8px, 1vw, 15px);
   font-size: clamp(1rem, 2vw, 1.5rem);
   font-weight: 600;
-  background-color: var(--header-bg-color);
+  background-color: $header-bg-color;
   min-height: clamp(50px, 8vh, 80px);
   z-index: 100;
 }
 
 header a {
   text-decoration: none;
-  color: var(--header-link-color);
+  color: $header-color;
   white-space: nowrap;
   transition: opacity 0.2s ease;
   
@@ -84,15 +77,12 @@ nav {
   header {
     flex-direction: column;
     justify-content: center;
-    gap: var(--header-gap-mobile);
-    padding: var(--header-padding-mobile);
     min-height: auto;
   }
 
   .logo {
     width: 100%;
     justify-content: center;
-    
     a {
       justify-content: center;
     }
