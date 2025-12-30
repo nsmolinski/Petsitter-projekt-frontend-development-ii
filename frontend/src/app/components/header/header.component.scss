@@ -1,26 +1,112 @@
-header{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    padding:10px;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-button{
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-header a{
-    text-decoration: none;
-    color:black;
+:host {
+  --header-bg-color: #A8D5BA;
+  --header-link-color: #000000;
+  --header-padding-mobile: 8px;
+  --header-padding-desktop: 15px;
+  --header-gap-mobile: 8px;
+  --header-gap-desktop: 20px;
 }
 
-.logo a{
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(var(--header-padding-mobile), 1vw, var(--header-padding-desktop));
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  background-color: var(--header-bg-color);
+  min-height: clamp(50px, 8vh, 80px);
+  z-index: 100;
+}
+
+header a {
+  text-decoration: none;
+  color: var(--header-link-color);
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+button {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.logo {
+  flex-shrink: 0;
+  
+  a {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: clamp(8px, 2vw, 20px);
+  }
+  
+  svg {
+    width: clamp(20px, 4vw, 24px);
+    height: clamp(20px, 4vw, 24px);
+    flex-shrink: 0;
+  }
 }
-nav{
-    display: flex;
-    gap: 30px;
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 3vw, 30px);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 10px;
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  header a,
+  button {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+  }
+
+  .logo a {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 450px) {
+  header {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--header-gap-mobile);
+    padding: var(--header-padding-mobile);
+    min-height: auto;
+  }
+
+  .logo {
+    width: 100%;
+    justify-content: center;
+    
+    a {
+      justify-content: center;
+    }
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 12px);
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+    padding: 4px 8px;
+  }
 }
