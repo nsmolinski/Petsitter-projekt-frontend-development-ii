@@ -1,52 +1,54 @@
-<div class="form-cont">
-    <form [formGroup]="loginForm" class="login-form">
-        <div class="form-field">
-            <label for="email">Email</label>
-            <input type="text" name="email" id="email" formControlName="email" class="form-input" autocomplete="on">
-            @if(loginForm.controls.email.invalid && loginForm.controls.email.touched){
-                <div class="errors">
-                    @if(loginForm.controls.email.errors?.['email']){
-                        Podaj poprawny adres email
-                    }
-                    @else if(loginForm.controls.email.errors?.['required']){
-                        Email jest wymagany
-                    }
-                </div>
-            }
-        </div>
-        <div class="form-field">
-            <label for="password">Hasło*</label>
-            <div class="password-cont">
-                <input 
-                    [type]="showPassword ? 'text' : 'password'"
-                    formControlName="password" 
-                    id="password" 
-                    class="form-input" 
-                    (keydown.space)="$event.preventDefault()"
-                    
-                >
-                <button 
-                    type="button" 
-                    class="show-password-btn" 
-                    (click)="togglePasswordVisibility()">
-                    <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-                </button>
+<div class="wrapper">
+    <div class="form-cont">
+        <form [formGroup]="loginForm" class="login-form">
+            <div class="form-field">
+                <label for="email">Email*</label>
+                <input type="text" name="email" id="email" formControlName="email" class="form-input" autocomplete="on">
+                @if(loginForm.controls.email.invalid && loginForm.controls.email.touched){
+                    <div class="errors">
+                        @if(loginForm.controls.email.errors?.['email']){
+                            Podaj poprawny adres email
+                        }
+                        @else if(loginForm.controls.email.errors?.['required']){
+                            Email jest wymagany
+                        }
+                    </div>
+                }
             </div>
-            
-            @if(loginForm.controls.password.invalid && loginForm.controls.password.touched){
-                <div class="errors">
-                    @if(loginForm.controls.password.errors?.['required']){
-                        Hasło jest wymagane
-                    }
-                    @else if(loginForm.controls.password.errors?.['minlength']){
-                        Minimalna długość hasła to 8
-                    }
-                    @else if (loginForm.controls.password.errors?.['pattern']) {
-                        Wymagana jest 1 wielka litera, 1 mała litera, 1 cyfra i 1 znak specjalny
-                    }
+            <div class="form-field">
+                <label for="password">Hasło*</label>
+                <div class="password-cont">
+                    <input 
+                        [type]="showPassword ? 'text' : 'password'"
+                        formControlName="password" 
+                        id="password" 
+                        class="form-input" 
+                        (keydown.space)="$event.preventDefault()"
+                        
+                    >
+                    <button 
+                        type="button" 
+                        class="show-password-btn" 
+                        (click)="togglePasswordVisibility()">
+                        <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
                 </div>
-            }
-        </div>
-        <button type="submit" (click)="submit()" class="submit-btn">Zaloguj</button>
-    </form>
+                
+                @if(loginForm.controls.password.invalid && loginForm.controls.password.touched){
+                    <div class="errors">
+                        @if(loginForm.controls.password.errors?.['required']){
+                            Hasło jest wymagane
+                        }
+                        @else if(loginForm.controls.password.errors?.['minlength']){
+                            Minimalna długość hasła to 8
+                        }
+                        @else if (loginForm.controls.password.errors?.['pattern']) {
+                            Wymagana jest 1 wielka litera, 1 mała litera, 1 cyfra i 1 znak specjalny
+                        }
+                    </div>
+                }
+            </div>
+            <button type="submit" (click)="submit()" class="submit-btn">Zaloguj</button>
+        </form>
+    </div>
 </div>

@@ -6,7 +6,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(8px, 1vw, 15px);
+  padding: clamp(10px, 1vw, 17px);
   font-size: clamp(1rem, 2vw, 1.5rem);
   font-weight: 600;
   background: $header-bg-color;
@@ -98,5 +98,15 @@ nav {
   nav a {
     font-size: clamp(0.75rem, 3vw, 0.9rem);
     padding: 4px 8px;
+  }
+}
+@media(min-height: 700px){
+  header{
+    padding: 50px;
+  }
+}
+@media(min-width: 1000px){
+  header{
+    padding: 30px;
   }
 }

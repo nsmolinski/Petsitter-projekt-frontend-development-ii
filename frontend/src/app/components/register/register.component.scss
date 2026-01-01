@@ -1,13 +1,21 @@
 @use '../../../../public/variables' as *;
-.form-cont {
+
+.wrapper {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  margin: 0;
+}
+
+.form-cont {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
   padding: 2rem 0 4rem;
   box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .register-form {
@@ -16,18 +24,21 @@
   width: 100%;
   max-width: 500px;
   padding: 2.5rem;
+  margin: 1.5rem;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
 }
+
 .user-form {
   display: grid;
-  padding:2.5rem;
+  padding: 2.5rem;
   box-sizing: border-box;
   background-color: #E8F5EE;
   border-radius: 12px;
 }
+
 .form-field {
   display: grid;
   gap: 0.5rem;
@@ -64,9 +75,11 @@
   border-left: 3px solid #e74c3c;
   border-radius: 4px;
   word-wrap: break-word;
-  
+
 }
-.errors.date, .errors.phone{
+
+.errors.date,
+.errors.phone {
   margin: 0rem 0rem;
 }
 
@@ -88,17 +101,19 @@
   box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
 }
 
-.phone-input{
-    display:grid;
-    grid-template-columns: 2fr 4fr;
-    gap: 8px;
-    align-items: center;
+.phone-input {
+  display: grid;
+  grid-template-columns: 2fr 4fr;
+  gap: 8px;
+  align-items: center;
 }
+
 .phone-input input {
   width: 100%;
   box-sizing: border-box;
 }
-.country-dropdown{
+
+.country-dropdown {
   width: 100%;
   height: 40px;
   border: 2px solid #e0e0e0;
@@ -112,10 +127,12 @@
   align-items: center;
   justify-content: center;
 }
-.date-field{
+
+.date-field {
   padding: 1rem 0rem;
   gap: 0rem;
 }
+
 .password-cont {
   position: relative;
 }
@@ -134,10 +151,15 @@
 .show-password-btn mat-icon {
   font-size: 20px;
 }
+
 @media (max-width: 480px) {
   .login-form {
-    padding: 1.5rem;
+    padding: 3.5rem;
     max-width: 90vw;
+  }
+
+  .form-field {
+    gap: 0.25rem;
   }
 
   .form-field label {

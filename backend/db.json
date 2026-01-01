@@ -1,6 +1,6 @@
 {
   "users": [
-    {"id": 1, "name": "User", "email": "user@user.pl"}
+    {"id": 1, "username": "User", "email": "user@user.pl"}
   ],
   "listings": [
     { "id": 1, "description": "Potrzebna opieka nad psem", "type": "dog", "userId": 1 },

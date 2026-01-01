@@ -4,12 +4,11 @@ body {
   font-family: 'Baloo 2', cursive;
   margin: 0;
   padding: 0;
-  background: $bg-color;
+  background-color: $bg-color;
   input::placeholder{
     font-family: 'Baloo 2', cursive;
   }
 }
-
 
 html {
   @include mat.theme((
