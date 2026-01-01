@@ -2,7 +2,7 @@
     <form [formGroup]="loginForm" class="login-form">
         <div class="form-field">
             <label for="email">Email</label>
-            <input type="text" name="email" id="email" formControlName="email" class="form-input">
+            <input type="text" name="email" id="email" formControlName="email" class="form-input" autocomplete="on">
             @if(loginForm.controls.email.invalid && loginForm.controls.email.touched){
                 <div class="errors">
                     @if(loginForm.controls.email.errors?.['email']){
@@ -15,8 +15,24 @@
             }
         </div>
         <div class="form-field">
-            <label for="password">Hasło</label>
-            <input type="password" name="password" id="password" formControlName="password" class="form-input" (keydown.space)="$event.preventDefault()">
+            <label for="password">Hasło*</label>
+            <div class="password-cont">
+                <input 
+                    [type]="showPassword ? 'text' : 'password'"
+                    formControlName="password" 
+                    id="password" 
+                    class="form-input" 
+                    (keydown.space)="$event.preventDefault()"
+                    
+                >
+                <button 
+                    type="button" 
+                    class="show-password-btn" 
+                    (click)="togglePasswordVisibility()">
+                    <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+            </div>
+            
             @if(loginForm.controls.password.invalid && loginForm.controls.password.touched){
                 <div class="errors">
                     @if(loginForm.controls.password.errors?.['required']){

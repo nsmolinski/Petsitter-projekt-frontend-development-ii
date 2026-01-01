@@ -1,13 +1,15 @@
 import { Component, OnInit} from '@angular/core';
 import { FormGroup,ReactiveFormsModule, FormControl, Validators} from '@angular/forms';
 import { LoginForm } from './login-form-interface';
+import { MatIconModule } from '@angular/material/icon';
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatIconModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
 export class LoginComponent implements OnInit{
+  showPassword: boolean = false;
   ngOnInit(): void {
     this.loginForm.valueChanges.subscribe(val => console.log(val));
   }
@@ -24,5 +26,8 @@ export class LoginComponent implements OnInit{
       console.log('Formularz niepoprawny!');
       this.loginForm.markAllAsTouched();
     }
+  }
+  togglePasswordVisibility(){
+    this.showPassword = !this.showPassword;
   }
 }
