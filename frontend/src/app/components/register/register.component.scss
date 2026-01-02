@@ -78,12 +78,11 @@
 
 }
 
-.errors.date,
-.errors.phone {
+.errors.date, .errors.phone {
   margin: 0rem 0rem;
 }
 
-.submit-btn {
+.btn {
   padding: 0.875rem 1.5rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #fff;
@@ -95,15 +94,37 @@
   transition: all 0.3s ease;
   margin-top: 0.5rem;
 }
-
+.del-btn{
+  background: linear-gradient(135deg, red 0%, rgb(204, 12, 44) 100%);
+  display: inline-flex;
+  padding: 2px 6px;
+  align-self: stretch;
+  height: 100%;
+  align-items: center;
+  margin-top: 0;
+  font-size: 1rem;
+}
+.number-btn{
+  background: linear-gradient(135deg,rgb(11, 136, 0) 0%, rgb(19, 201, 2) 50%, rgb(22, 134, 41) 100%);;
+}
+.fake{
+  display: none;
+}
 .submit-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+} 
+.del-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 116, 116, 0.4);
 }
-
+.number-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 255, 34, 0.4);
+}
 .phone-input {
   display: grid;
-  grid-template-columns: 2fr 4fr;
+  grid-template-columns: 3fr 5fr 1fr;
   gap: 8px;
   align-items: center;
 }

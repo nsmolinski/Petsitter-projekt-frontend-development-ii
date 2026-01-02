@@ -37,7 +37,7 @@ export class RegisterComponent implements OnInit{
         country: new FormControl<string|null>('+48', Validators.required),
         phone_number: new FormControl<string|null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
       })
-    ])
+    ], Validators.required)
   });
   submit(){
     if(this.registerForm.valid)
@@ -52,4 +52,16 @@ export class RegisterComponent implements OnInit{
   togglePasswordVisibility(){
     this.showPassword = !this.showPassword;
   }
+  addNewPhoneNumber(){
+    this.registerForm.controls.phones.push(
+      new FormGroup({
+        country: new FormControl<string|null>('+48', Validators.required),
+        phone_number: new FormControl<string|null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
+      })
+    )
+  }
+  deletePhoneNumber(index: number){
+    this.registerForm.controls.phones.removeAt(index)
+  }
+  
 }
