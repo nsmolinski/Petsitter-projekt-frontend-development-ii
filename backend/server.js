@@ -2,6 +2,9 @@ const jsonServer = require('json-server')
 const auth = require('json-server-auth')
 
 const app = jsonServer.create()
+const middlewares = jsonServer.defaults()
+
+app.use(middlewares)
 const router = jsonServer.router('db.json')
 
 app.db = router.db

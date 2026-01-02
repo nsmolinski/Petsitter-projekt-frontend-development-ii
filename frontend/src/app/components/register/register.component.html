@@ -11,10 +11,10 @@
                         registerForm.controls.user.controls.username.touched){
                         <div class="errors">
                             @if(registerForm.controls.user.controls.username.errors?.['minlength']){
-                            Nazwa użytkownika musi zawierać przynajmniej 4 znaki
+                                Nazwa użytkownika musi zawierać przynajmniej 4 znaki
                             }
                             @else if(registerForm.controls.user.controls.username.errors?.['required']){
-                            Nazwa użytkownika jest wymagana
+                                Nazwa użytkownika jest wymagana
                             }
                         </div>
                         }
@@ -27,10 +27,10 @@
                         registerForm.controls.user.controls.email.touched){
                         <div class="errors">
                             @if(registerForm.controls.user.controls.email.errors?.['email']){
-                            Podaj poprawny adres email
+                                Podaj poprawny adres email
                             }
                             @else if(registerForm.controls.user.controls.email.errors?.['required']){
-                            Email jest wymagany
+                                Email jest wymagany
                             }
                         </div>
                         }
@@ -49,13 +49,13 @@
                         registerForm.controls.user.controls.password.touched){
                         <div class="errors">
                             @if(registerForm.controls.user.controls.password.errors?.['required']){
-                            Hasło jest wymagane
+                                Hasło jest wymagane
                             }
                             @else if(registerForm.controls.user.controls.password.errors?.['minlength']){
-                            Minimalna długość hasła to 8
+                                Minimalna długość hasła to 8
                             }
                             @else if (registerForm.controls.user.controls.password.errors?.['pattern']) {
-                            Wymagana jest 1 wielka litera, 1 mała litera, 1 cyfra i 1 znak specjalny
+                                Wymagana jest 1 wielka litera, 1 mała litera, 1 cyfra i 1 znak specjalny
                             }
                         </div>
                         }
@@ -71,10 +71,10 @@
                         registerForm.controls.user.controls.date.touched){
                         <div class="errors date">
                             @if(registerForm.controls.user.controls.date.errors?.['required']){
-                            Data jest wymagana
+                                Data jest wymagana
                             }
                             @else if(registerForm.controls.user.controls.date.errors?.['date']){
-                            Wybierz poprawną datę urodzenia
+                                Wybierz poprawną datę urodzenia
                             }
                         </div>
                         }
@@ -105,15 +105,22 @@
                         @if(phone_number.controls.phone_number.invalid && phone_number.controls.phone_number.touched){
                         <div class="errors phone">
                             @if(phone_number.controls.phone_number.errors?.['required']){
-                            Numer telefonu jest wymagany
+                                Numer telefonu jest wymagany
                             }
                             @else if(phone_number.controls.phone_number.errors?.['pattern']){
-                            Numer telefonu niepoprawny
+                                Numer telefonu niepoprawny
                             }
                         </div>
                         }
                         }
                         <button type="add-number" (click)="addNewPhoneNumber()" class="btn number-btn">Dodaj numer telefonu</button>
+                        @if(registerForm.controls.phones.length === 0){
+                            <div class="errors phone">
+                                @if(registerForm.controls.phones.errors?.['required']){
+                                    Dodaj przynajmniej jeden numer telefonu.
+                                }
+                            </div>
+                        }
                     </div>
                 </div>
             </div>

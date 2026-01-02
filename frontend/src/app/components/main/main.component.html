@@ -1,1 +1,26 @@
-
+<div class="main-cont">
+    @if(authService.user) {
+    <div class="greeting">
+        <h1>Witaj, {{ authService.user.username }}! </h1>
+    </div>
+    }
+    <div class="listings">
+        <h1>Lista ogłoszeń</h1>
+        <ul>
+            @for (listing of listings; track listing.id) {
+            <li>
+                <div class="listing">
+                    <strong>{{ listing.description }}</strong> ({{ listing.type }})
+                    <br>
+                    <small>Autor: {{ listing.user?.username || 'Nieznany' }}</small>
+                </div>
+                <div>
+                    <button class="btn details-btn" routerLink="/listing-details/{{ listing.id }}">
+                        Zobacz szczegóły
+                    </button>
+                </div>
+            </li>
+            }
+        </ul>
+    </div>
+</div>

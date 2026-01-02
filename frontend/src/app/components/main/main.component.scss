@@ -1,1 +1,57 @@
+.main-cont {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 20px;
+}
 
+.greeting {
+    padding: 2rem;
+    border-radius: 8px;
+    font-size: 1.5rem;
+}
+
+.greeting h1 {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+}
+
+.listings {
+    padding: 1rem;
+    width: 100%;
+}
+
+.listings h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.listings ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.listings li {
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn {
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}

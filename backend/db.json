@@ -1,9 +1,67 @@
 {
   "users": [
-    {"id": 1, "username": "User", "email": "user@user.pl"}
+    {
+      "email": "user@user.com",
+      "password": "$2a$10$WKFLjepOB.CEXnjP7ZnX8OHXUXnr.qZlENeU2ngrF.SLy2x38tZNC",
+      "username": "user",
+      "date": "1997-07-03T22:00:00.000Z",
+      "phones": [
+        {
+          "country": "+48",
+          "phone_number": "9329193213"
+        },
+        {
+          "country": "+48",
+          "phone_number": "32123213123"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "email": "fistbump@gmail.com",
+      "password": "$2a$10$jjBbdeHk63ZN0uQriTs0tuEgbq8Y.qLN.86w3DdhJlmBpy3okHlfG",
+      "username": "fistbump",
+      "date": "2025-10-08T22:00:00.000Z",
+      "phones": [
+        {
+          "country": "+48",
+          "phone_number": "932919321"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "email": "user2@user.com",
+      "password": "$2a$10$PA8iPzcqfrC7dE.WfIsbtuwUHfbu.6bHBzWB./a9jle8IJ.CfVdWC",
+      "username": "user1",
+      "date": "2025-12-31T23:00:00.000Z",
+      "phones": [
+        {
+          "country": "+48",
+          "phone_number": "321321231132"
+        }
+      ],
+      "id": 3
+    }
   ],
   "listings": [
-    { "id": 1, "description": "Potrzebna opieka nad psem", "type": "dog", "userId": 1 },
-    { "id": 2, "description": "Potrzebna opieka nad kotem", "type": "cat", "userId": 1 }
+    {
+      "id": 1,
+      "description": "Potrzebna opieka nad psem",
+      "type": "dog",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "description": "Potrzebna opieka nad kotem",
+      "type": "cat",
+      "userId": 2
+    },
+    {
+      "id": 3,
+      "description": "Potrzebna opieka nad papugą",
+      "type": "parrot",
+      "userId": 3
+    }
   ]
 }
