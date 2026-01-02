@@ -8,6 +8,7 @@ import { MatNativeDateModule, MatOptionModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { dateValidator } from './validate_data';
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule,
@@ -30,7 +31,7 @@ export class RegisterComponent implements OnInit{
       username: new FormControl<string | null>('', [Validators.required, Validators.minLength(4),]),
       email: new FormControl<string | null>('', [Validators.required, Validators.email]),
       password: new FormControl<string | null>('', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/)]),
-      date: new FormControl<Date | null>(null, Validators.required),
+      date: new FormControl<Date | null>(null, [Validators.required, dateValidator()]),
     }),
     phones: new FormArray<FormGroup<PhonesForm>>([
       new FormGroup({

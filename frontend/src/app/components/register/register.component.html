@@ -73,6 +73,9 @@
                             @if(registerForm.controls.user.controls.date.errors?.['required']){
                             Data jest wymagana
                             }
+                            @else if(registerForm.controls.user.controls.date.errors?.['date']){
+                            Wybierz poprawną datę urodzenia
+                            }
                         </div>
                         }
                     </div>
