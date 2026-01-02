@@ -3,7 +3,15 @@ export interface Listing {
     description: string;
     type: string;
     userId: number;
-    user?: {
+    date: string;
+    details: string;
+    user: {
         username: string;
+        email: string;
+        date: string;
+        phones: {
+            country: string;
+            phone_number: string;
+        }[];
     };
 }

@@ -42,6 +42,19 @@
         }
       ],
       "id": 3
+    },
+    {
+      "email": "sniezynka@gmail.com",
+      "password": "$2a$10$zFDCSnI0vYoWS4wVaDJwDOGbBc8qWnNe5Qfn3SfCHt7Z4OTLBCzQq",
+      "username": "sniezynka",
+      "date": "2007-02-26T23:00:00.000Z",
+      "phones": [
+        {
+          "country": "+48",
+          "phone_number": "502758493"
+        }
+      ],
+      "id": 4
     }
   ],
   "listings": [
@@ -49,18 +62,24 @@
       "id": 1,
       "description": "Potrzebna opieka nad psem",
       "type": "dog",
-      "userId": 1
+      "date": "Niedziela 2026-01-05",
+      "details": "Szukam osoby do petsittingu dla psa w czasie mojej nieobecności w ciągu dnia. Opieka polegałaby głównie na wyprowadzaniu psa na spacery, karmieniu oraz spędzeniu z nim czasu. Pies jest łagodny, dobrze reaguje na ludzi i inne psy. Opieka odbywałaby się w moim mieszkaniu.",
+      "userId": 4
     },
     {
       "id": 2,
       "description": "Potrzebna opieka nad kotem",
       "type": "cat",
+      "date": "Sobota 2025-12-28",
+      "details": "Poszukuję petsittera, który odwiedzałby kota raz lub dwa razy dziennie. Zakres opieki obejmuje karmienie, sprzątanie kuwety oraz chwilę zabawy. Kot jest spokojny, niewychodzący i nie wymaga specjalnych zabiegów. Opieka odbywa się w moim mieszkaniu.",
       "userId": 2
     },
     {
       "id": 3,
       "description": "Potrzebna opieka nad papugą",
       "type": "parrot",
+      "date": "Sobota 2026-01-04",
+      "details": "Szukam osoby do petsittingu papugi, polegającego na codziennych wizytach. Do obowiązków należeć będzie karmienie, wymiana wody oraz krótki kontakt z ptakiem. Papuga jest oswojona i przyzwyczajona do obecności ludzi. Opieka odbywa się w miejscu zamieszkania właściciela.",
       "userId": 3
     }
   ]

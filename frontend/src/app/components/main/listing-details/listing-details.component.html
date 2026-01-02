@@ -1,1 +1,57 @@
-<p>{{ listing?.description }}</p>
+@if (listing) {
+<div class="details-container">
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ listing.description }}</h2>
+            <span class="type-badge">{{ listing.type }}</span>
+        </div>
+
+        <div class="card-body">
+            <div class="info-row">
+                <span class="label">Autor:</span>
+                <span class="value">{{ listing.user.username || 'Nieznany' }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Data:</span>
+                <span class="value">{{ listing.date }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Status:</span>
+                <span class="value status-active">Aktywne</span>
+            </div>
+            <div class="info-row description-row">
+                <span class="label">Opis:</span>
+                <div class="description-content">
+                    {{ listing.details }}
+                </div>
+            </div>
+            <div class="info-row contact-row">
+                <span class="label">Informacje kontaktowe:</span>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="sub-label">Email:</span>
+                        <span class="value">{{ listing.user.email }}</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="sub-label">Telefon:</span>
+                        <span class="value">
+                            {{ listing.user.phones[0].country }} {{ listing.user.phones[0].phone_number}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button class="btn back-btn" routerLink="/">
+                &larr; Wróć do listy
+            </button>
+        </div>
+    </div>
+</div>
+} @else {
+<div class="loading-state">
+    <div class="spinner"></div>
+    <p>Ładowanie szczegółów...</p>
+</div>
+}

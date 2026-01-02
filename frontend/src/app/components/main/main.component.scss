@@ -10,12 +10,15 @@
 .greeting {
     padding: 2rem;
     border-radius: 8px;
-    font-size: 1.5rem;
+    text-align: center;
+    width: 100%;
 }
 
 .greeting h1 {
-    font-size: 5rem;
-    margin-bottom: 1.5rem;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin: 0;
+    line-height: 1.1;
+    word-wrap: break-word;
 }
 
 .listings {
@@ -42,6 +45,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; // Push buttons/content to next line if space is tight
+    gap: 0.5rem;
 }
 
 .btn {
