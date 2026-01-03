@@ -2,12 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ListingsService } from '../../../services/listings.service';
 import { Listing } from '../../../interfaces/listing.interface';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-listing-details',
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, DatePipe, CurrencyPipe],
   templateUrl: './listing-details.component.html',
   styleUrl: './listing-details.component.scss',
 })
@@ -24,7 +24,6 @@ export class ListingDetailsComponent implements OnInit {
     if (id) {
       this.listingsService.getListingById(id).subscribe(data => {
         this.listing = data;
-        console.log(this.listing)
       });
     }
   }

@@ -1,22 +1,124 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ListingsService } from '../../services/listings.service';
 import { Listing } from '../../interfaces/listing.interface';
 import { RouterLink } from '@angular/router';
+import { DatePipe, CurrencyPipe } from '@angular/common';
+
 @Component({
   selector: 'app-main',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe, CurrencyPipe],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
 export class MainComponent implements OnInit {
-  listings: Listing[] = [];
+  private listings = signal<Listing[]>([]);
+  //sortowanie i filtrowanie
+  sortCriteria = signal<string>('date');
+  sortOrder = signal<'asc' | 'desc'>('desc');
+  searchTerm = signal<string>('');
+  typeFilter = signal<string>('all');
+  hideExpensive = signal<boolean>(false);
+  //paginacja
+  currentPage = signal<number>(1);
+  pageSize = signal<number>(2);
+
+  filteredAndSortedListings = computed(() => {
+    let list = [...this.listings()];
+
+    if (this.searchTerm()) {
+      list = list.filter(l =>
+        l.description.toLowerCase().includes(this.searchTerm().toLowerCase()) ||
+        l.user.username.toLowerCase().includes(this.searchTerm().toLowerCase())
+      );
+    }
+    if (this.typeFilter() !== 'all') {
+      list = list.filter(l => l.type === this.typeFilter());
+    }
+    if (this.hideExpensive()) {
+      list = list.filter(l => l.price < 40);
+    }
+
+    const criteria = this.sortCriteria();
+    const order = this.sortOrder();
+
+    list.sort((a, b) => {
+      let comparison = 0;
+      switch (criteria) {
+        case 'alphabetical':
+          comparison = a.description.localeCompare(b.description);
+          break;
+        case 'date':
+          comparison = new Date(a.date).getTime() - new Date(b.date).getTime();
+          break;
+        case 'price':
+          comparison = a.price - b.price;
+          break;
+      }
+      return order === 'asc' ? comparison : -comparison;
+    });
+
+    return list;
+  });
+
+  paginatedListings = computed(() => {
+    const list = this.filteredAndSortedListings();
+    const startIndex = (this.currentPage() - 1) * this.pageSize();
+    return list.slice(startIndex, startIndex + this.pageSize());
+  });
+
+  totalPages = computed(() => Math.ceil(this.filteredAndSortedListings().length / this.pageSize()));
 
   constructor(public authService: AuthService, private listingsService: ListingsService) { }
 
   ngOnInit(): void {
     this.listingsService.getListings().subscribe(data => {
-      this.listings = data;
+      this.listings.set(data);
     });
+  }
+
+  onSearchChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.searchTerm.set(input.value);
+    this.currentPage.set(1);
+  }
+
+  onTypeFilterChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.typeFilter.set(select.value);
+    this.currentPage.set(1);
+  }
+
+  onHideExpensiveChange(event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+    this.hideExpensive.set(checkbox.checked);
+    this.currentPage.set(1);
+  }
+
+  onPageSizeChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.pageSize.set(Number(select.value));
+    this.currentPage.set(1);
+  }
+
+  nextPage(): void {
+    if (this.currentPage() < this.totalPages()) {
+      this.currentPage.update(p => p + 1);
+    }
+  }
+
+  prevPage(): void {
+    if (this.currentPage() > 1) {
+      this.currentPage.update(p => p - 1);
+    }
+  }
+
+  onSortChange(event: Event): void {
+    const selectElement = event.target as HTMLSelectElement;
+    this.sortCriteria.set(selectElement.value);
+  }
+
+  toggleSortOrder(): void {
+    this.sortOrder.update(order => order === 'asc' ? 'desc' : 'asc');
   }
 }

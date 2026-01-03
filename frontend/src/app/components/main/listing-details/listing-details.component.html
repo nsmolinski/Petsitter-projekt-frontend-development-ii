@@ -13,7 +13,11 @@
             </div>
             <div class="info-row">
                 <span class="label">Data:</span>
-                <span class="value">{{ listing.date }}</span>
+                <span class="value">{{ listing.date | date:'fullDate' }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Cena:</span>
+                <span class="value">{{ listing.price | currency:'PLN':'symbol':'1.0-2' }}</span>
             </div>
             <div class="info-row">
                 <span class="label">Status:</span>
@@ -28,16 +32,22 @@
             <div class="info-row contact-row">
                 <span class="label">Informacje kontaktowe:</span>
                 <div class="contact-details">
+                    @if (listing.user.email) {
                     <div class="contact-item">
                         <span class="sub-label">Email:</span>
                         <span class="value">{{ listing.user.email }}</span>
                     </div>
+                    }
+                    @if (listing.user.phones && listing.user.phones.length > 0) {
                     <div class="contact-item">
                         <span class="sub-label">Telefon:</span>
                         <span class="value">
                             {{ listing.user.phones[0].country }} {{ listing.user.phones[0].phone_number}}
                         </span>
                     </div>
+                    } @else {
+                    <p class="no-contact">Zaloguj się, aby zobaczyć dane kontaktowe.</p>
+                    }
                 </div>
             </div>
         </div>

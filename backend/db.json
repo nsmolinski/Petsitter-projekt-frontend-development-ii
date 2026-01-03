@@ -62,7 +62,8 @@
       "id": 1,
       "description": "Potrzebna opieka nad psem",
       "type": "dog",
-      "date": "Niedziela 2026-01-05",
+      "date": "2026-01-05T10:00:00.000Z",
+      "price": 50,
       "details": "Szukam osoby do petsittingu dla psa w czasie mojej nieobecności w ciągu dnia. Opieka polegałaby głównie na wyprowadzaniu psa na spacery, karmieniu oraz spędzeniu z nim czasu. Pies jest łagodny, dobrze reaguje na ludzi i inne psy. Opieka odbywałaby się w moim mieszkaniu.",
       "userId": 4
     },
@@ -70,7 +71,8 @@
       "id": 2,
       "description": "Potrzebna opieka nad kotem",
       "type": "cat",
-      "date": "Sobota 2025-12-28",
+      "date": "2025-12-28T09:00:00.000Z",
+      "price": 30,
       "details": "Poszukuję petsittera, który odwiedzałby kota raz lub dwa razy dziennie. Zakres opieki obejmuje karmienie, sprzątanie kuwety oraz chwilę zabawy. Kot jest spokojny, niewychodzący i nie wymaga specjalnych zabiegów. Opieka odbywa się w moim mieszkaniu.",
       "userId": 2
     },
@@ -78,7 +80,8 @@
       "id": 3,
       "description": "Potrzebna opieka nad papugą",
       "type": "parrot",
-      "date": "Sobota 2026-01-04",
+      "date": "2026-01-04T12:00:00.000Z",
+      "price": 25,
       "details": "Szukam osoby do petsittingu papugi, polegającego na codziennych wizytach. Do obowiązków należeć będzie karmienie, wymiana wody oraz krótki kontakt z ptakiem. Papuga jest oswojona i przyzwyczajona do obecności ludzi. Opieka odbywa się w miejscu zamieszkania właściciela.",
       "userId": 3
     }
