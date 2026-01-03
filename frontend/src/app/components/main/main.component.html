@@ -23,6 +23,7 @@
             </div>
         </div>
 
+        @if (!isLoading()) {
         <div class="header-row">
             <h1>Lista ogłoszeń ({{ filteredAndSortedListings().length }})</h1>
             <div class="sort-controls">
@@ -55,7 +56,7 @@
                 <div class="listing">
                     <strong>{{ listing.description }}</strong> ({{ listing.type }})
                     <br>
-                    <small>Autor: {{ listing.user.username || 'Nieznany' }}</small>
+                    <small>Autor: {{ listing.user?.username || 'Nieznany' }}</small>
                     <br>
                     <small>Data: {{ listing.date | date:'fullDate' }}</small>
                     <br>
@@ -75,5 +76,11 @@
             <span>Strona {{ currentPage() }} z {{ totalPages() || 1 }}</span>
             <button class="btn" [disabled]="currentPage() >= totalPages()" (click)="nextPage()">Następna</button>
         </div>
+        } @else {
+        <div class="main-loading">
+            <mat-icon class="spinner">refresh</mat-icon>
+            <p>Pobieranie ogłoszeń...</p>
+        </div>
+        }
     </div>
 </div>

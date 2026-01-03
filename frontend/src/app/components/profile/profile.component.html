@@ -1,2 +1,82 @@
-<h1>{{ authService.user.username }}</h1>
-<p>To jest Twój profil.</p>
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="banner"></div>
+        <div class="profile-user-info">
+            <div class="avatar">
+                {{ authService.user?.username?.charAt(0) || 'U' }}
+            </div>
+            <div class="user-details">
+                <h1>{{ authService.user?.username }}</h1>
+                <p class="email">{{ authService.user?.email }}</p>
+                <p class="member-since">Data urodzenia: {{ authService.user?.date | date:'longDate' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        @if (userListings$ | async; as listings) {
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-value">{{ listings.length }}</div>
+                <div class="stat-label">Twoje ogłoszenia</div>
+            </div>
+        </div>
+
+        <div class="user-listings-section">
+            <div class="section-header">
+                <h2>Twoje aktywne ogłoszenia</h2>
+            </div>
+
+            <div class="profile-listings">
+                <div class="listings">
+                    <ul>
+                        @for (listing of listings; track listing.id) {
+                        <li>
+                            <div class="listing">
+                                <strong>{{ listing.description }}</strong> ({{ listing.type }})
+                                <br>
+                                <small>Autor: {{ listing.user?.username || 'Nieznany' }}</small>
+                                <br>
+                                <small>Data: {{ listing.date | date:'fullDate' }}</small>
+                                <br>
+                                <small>Cena: {{ listing.price | currency:'PLN':'symbol':'1.0-2' }}</small>
+                            </div>
+                            <div>
+                                <button class="btn details-btn" routerLink="/listing-details/{{ listing.id }}"
+                                    [state]="{ from: 'profile' }">
+                                    Zobacz szczegóły
+                                </button>
+                            </div>
+                        </li>
+                        } @empty {
+                        <div class="empty-state">
+                            <p>Nie masz jeszcze żadnych ogłoszeń.</p>
+                            <button class="btn" routerLink="/add-listing">Dodaj pierwsze ogłoszenie</button>
+                        </div>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+        } @else {
+        <div class="profile-loading">
+            <mat-icon class="spinner">refresh</mat-icon>
+            <p>Pobieranie Twoich danych...</p>
+        </div>
+        }
+
+        <div class="actions-section">
+            <h2>Szybkie akcje</h2>
+            <div class="actions-grid">
+                <button class="action-card" routerLink="/add-listing">
+                    <span class="icon"><mat-icon>add</mat-icon></span>
+                    <span class="label">Dodaj ogłoszenie</span>
+                </button>
+                <button class="action-card logout-card" (click)="logout()">
+                    <span class="icon"><mat-icon>logout</mat-icon></span>
+                    <span class="label">Wyloguj się</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

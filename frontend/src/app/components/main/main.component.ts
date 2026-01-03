@@ -4,15 +4,18 @@ import { ListingsService } from '../../services/listings.service';
 import { Listing } from '../../interfaces/listing.interface';
 import { RouterLink } from '@angular/router';
 import { DatePipe, CurrencyPipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-main',
-  imports: [RouterLink, DatePipe, CurrencyPipe],
+  standalone: true,
+  imports: [RouterLink, DatePipe, CurrencyPipe, MatIconModule],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
 export class MainComponent implements OnInit {
   private listings = signal<Listing[]>([]);
+  isLoading = signal<boolean>(true);
   //sortowanie i filtrowanie
   sortCriteria = signal<string>('date');
   sortOrder = signal<'asc' | 'desc'>('desc');
@@ -29,7 +32,7 @@ export class MainComponent implements OnInit {
     if (this.searchTerm()) {
       list = list.filter(l =>
         l.description.toLowerCase().includes(this.searchTerm().toLowerCase()) ||
-        l.user.username.toLowerCase().includes(this.searchTerm().toLowerCase())
+        (l.user?.username?.toLowerCase().includes(this.searchTerm().toLowerCase()) ?? false)
       );
     }
     if (this.typeFilter() !== 'all') {
@@ -74,6 +77,7 @@ export class MainComponent implements OnInit {
   ngOnInit(): void {
     this.listingsService.getListings().subscribe(data => {
       this.listings.set(data);
+      this.isLoading.set(false);
     });
   }
 

@@ -9,7 +9,7 @@
         <div class="card-body">
             <div class="info-row">
                 <span class="label">Autor:</span>
-                <span class="value">{{ listing.user.username || 'Nieznany' }}</span>
+                <span class="value">{{ listing.user?.username || 'Nieznany' }}</span>
             </div>
             <div class="info-row">
                 <span class="label">Data:</span>
@@ -32,36 +32,39 @@
             <div class="info-row contact-row">
                 <span class="label">Informacje kontaktowe:</span>
                 <div class="contact-details">
-                    @if (listing.user.email) {
+                    @if (listing.user?.email) {
                     <div class="contact-item">
                         <span class="sub-label">Email:</span>
-                        <span class="value">{{ listing.user.email }}</span>
+                        <span class="value">{{ listing.user?.email }}</span>
                     </div>
                     }
-                    @if (listing.user.phones && listing.user.phones.length > 0) {
+                    @if (listing.user?.phones && (listing.user?.phones?.length ?? 0) > 0) {
+                    @for (phone of listing.user?.phones; track phone.phone_number) {
                     <div class="contact-item">
                         <span class="sub-label">Telefon:</span>
                         <span class="value">
-                            {{ listing.user.phones[0].country }} {{ listing.user.phones[0].phone_number}}
+                            {{ phone.country }} {{ phone.phone_number }}
                         </span>
                     </div>
-                    } @else {
-                    <p class="no-contact">Zaloguj się, aby zobaczyć dane kontaktowe.</p>
+                    }
+                    }
+                    @if (!listing.user?.email && (!listing.user?.phones || (listing.user?.phones?.length ?? 0) === 0)) {
+                    <p class="no-contact">Brak danych kontaktowych autora.</p>
                     }
                 </div>
             </div>
         </div>
 
         <div class="card-footer">
-            <button class="btn back-btn" routerLink="/">
-                &larr; Wróć do listy
+            <button class="btn back-btn" [routerLink]="returnUrl">
+                &larr; {{ returnLabel }}
             </button>
         </div>
     </div>
 </div>
 } @else {
 <div class="loading-state">
-    <div class="spinner"></div>
+    <mat-icon class="spinner">refresh</mat-icon>
     <p>Ładowanie szczegółów...</p>
 </div>
 }
