@@ -6,6 +6,7 @@ import { AuthService } from '../../../services/auth.service';
 import { ListingForm, GeneralInfoForm, DetailsForm } from './listing-form-interface';
 import { MatIconModule } from '@angular/material/icon';
 import { Listing } from '../../../interfaces/listing.interface';
+import { ToastService } from '../../../services/toast.service';
 
 @Component({
   selector: 'app-listing-form',
@@ -18,6 +19,8 @@ export class ListingFormComponent implements OnInit {
   isEditMode = false;
   listingId: number | null = null;
   isLoading = false;
+  fromProfile = false;
+  backUrl = '/';
 
   listingForm: FormGroup<ListingForm>;
 
@@ -26,7 +29,8 @@ export class ListingFormComponent implements OnInit {
     private listingsService: ListingsService,
     private authService: AuthService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private toastService: ToastService
   ) {
     this.listingForm = this.fb.group<ListingForm>({
       general: this.fb.group<GeneralInfoForm>({
@@ -41,10 +45,16 @@ export class ListingFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (history.state?.from === 'profile') {
+      this.fromProfile = true;
+      this.backUrl = '/profile';
+    }
+
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEditMode = true;
       this.listingId = Number(id);
+      this.backUrl = '/listing-details/' + id;
       this.loadListing(this.listingId);
     }
   }
@@ -71,7 +81,12 @@ export class ListingFormComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Błąd ładowania ogłoszenia:', err);
+        this.isLoading = false;
+        if (err.status === 404) {
+          this.toastService.error('Nie znaleziono ogłoszenia do edycji.');
+        } else {
+          this.toastService.error('Wystąpił błąd podczas ładowania ogłoszenia.');
+        }
         this.router.navigate(['/']);
       },
     });
@@ -95,13 +110,34 @@ export class ListingFormComponent implements OnInit {
 
     if (this.isEditMode && this.listingId) {
       this.listingsService.updateListing(this.listingId, payload).subscribe({
-        next: () => this.router.navigate(['/listing-details', this.listingId]),
-        error: (err) => console.error('Błąd aktualizacji:', err),
+        next: () => {
+          this.toastService.success('Ogłoszenie zostało zaktualizowane!');
+          this.router.navigate(['/listing-details', this.listingId], {
+            state: { from: this.fromProfile ? 'profile' : 'main' }
+          });
+        },
+        error: (err) => {
+          if (err.status === 404) {
+            this.toastService.error('Ogłoszenie już nie istnieje.');
+            this.router.navigate(['/']);
+          } else if (err.status === 403) {
+            this.toastService.error('Brak uprawnień do edycji tego ogłoszenia.');
+          } else {
+            this.toastService.error('Wystąpił błąd podczas aktualizacji ogłoszenia.');
+          }
+        }
       });
     } else {
       this.listingsService.addListing(payload).subscribe({
-        next: (newListing) => this.router.navigate(['/listing-details', newListing.id]),
-        error: (err) => console.error('Błąd dodawania:', err),
+        next: (newListing) => {
+          this.toastService.success('Ogłoszenie zostało dodane!');
+          this.router.navigate(['/listing-details', newListing.id], {
+            state: { from: this.fromProfile ? 'profile' : 'main' }
+          });
+        },
+        error: (err) => {
+          this.toastService.error('Wystąpił błąd podczas dodawania ogłoszenia.');
+        }
       });
     }
   }

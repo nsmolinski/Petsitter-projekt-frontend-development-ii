@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ConfirmModalComponent } from '../../confirm-modal/confirm-modal.component';
+import { ToastService } from '../../../services/toast.service';
 
 @Component({
   selector: 'app-listing-details',
@@ -25,7 +26,8 @@ export class ListingDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private listingsService: ListingsService,
-    public authService: AuthService
+    public authService: AuthService,
+    private toastService: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -36,8 +38,18 @@ export class ListingDetailsComponent implements OnInit {
 
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (id) {
-      this.listingsService.getListingById(id).subscribe(data => {
-        this.listing = data;
+      this.listingsService.getListingById(id).subscribe({
+        next: (data) => {
+          this.listing = data;
+        },
+        error: (err) => {
+          if (err.status === 404) {
+            this.toastService.error('Ogłoszenie już nie istnieje.');
+            this.router.navigate(['/']);
+          } else {
+            this.toastService.error('Wystąpił błąd podczas pobierania ogłoszenia.');
+          }
+        }
       });
     }
   }
@@ -50,12 +62,20 @@ export class ListingDetailsComponent implements OnInit {
     if (this.listing) {
       this.listingsService.deleteListing(this.listing.id).subscribe({
         next: () => {
+          this.toastService.success('Ogłoszenie zostało usunięte.');
           this.showDeleteModal = false;
           this.router.navigate(['/']);
         },
         error: (err) => {
-          console.error('Błąd podczas usuwania:', err);
           this.showDeleteModal = false;
+          if (err.status === 404) {
+            this.toastService.error('To ogłoszenie zostało już usunięte.');
+            this.router.navigate(['/']);
+          } else if (err.status === 403) {
+            this.toastService.error('Brak uprawnień do usunięcia tego ogłoszenia.');
+          } else {
+            this.toastService.error('Wystąpił błąd podczas usuwania ogłoszenia.');
+          }
         }
       });
     }

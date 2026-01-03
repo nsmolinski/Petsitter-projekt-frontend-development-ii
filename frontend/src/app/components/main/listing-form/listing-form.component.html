@@ -73,7 +73,7 @@
                 <button type="button" (click)="submit()" class="btn submit-btn" [disabled]="isLoading">
                     {{ isEditMode ? 'Zapisz zmiany' : 'Dodaj ogłoszenie' }}
                 </button>
-                <button type="button" routerLink="/" class="btn cancel-btn">Anuluj</button>
+                <button type="button" routerLink="{{ backUrl }}" class="btn cancel-btn">Anuluj</button>
             </div>
         </form>
     </div>

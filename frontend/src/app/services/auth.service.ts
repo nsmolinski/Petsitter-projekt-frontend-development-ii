@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, BehaviorSubject, throwError } from 'rxjs';
+import { tap, catchError } from 'rxjs/operators';
+import { ToastService } from './toast.service';
 
 @Injectable({
     providedIn: 'root'
@@ -18,7 +19,15 @@ export class AuthService {
         return this.userSubject.value;
     }
 
-    constructor(private http: HttpClient) { }
+    constructor(
+        private http: HttpClient,
+        private toastService: ToastService
+    ) { }
+
+    private handleError(error: HttpErrorResponse) {
+        console.error(`AuthService Błąd (${error.status}):`, error.message);
+        return throwError(() => error);
+    }
 
     private hasToken(): boolean {
         return !!localStorage.getItem('accessToken');
@@ -36,12 +45,15 @@ export class AuthService {
                 this.userSubject.next(response.user);
                 localStorage.setItem('accessToken', response.accessToken);
                 localStorage.setItem('user', JSON.stringify(response.user));
-            })
+            }),
+            catchError(this.handleError)
         );
     }
 
     register(data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/register`, data);
+        return this.http.post(`${this.apiUrl}/register`, data).pipe(
+            catchError(this.handleError)
+        );
     }
 
     logout() {
@@ -49,5 +61,6 @@ export class AuthService {
         localStorage.removeItem('user');
         this.isLoggedInSubject.next(false);
         this.userSubject.next(null);
+        this.toastService.success('Wylogowano pomyślnie!');
     }
 }

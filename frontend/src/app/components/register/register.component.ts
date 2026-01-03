@@ -11,8 +11,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { dateValidator } from './validate_date';
+import { ToastService } from '../../services/toast.service';
+
 @Component({
   selector: 'app-register',
+  standalone: true,
   imports: [ReactiveFormsModule,
     MatFormFieldModule,
     MatDatepickerModule,
@@ -23,7 +26,11 @@ import { dateValidator } from './validate_date';
   styleUrl: './register.component.scss',
 })
 export class RegisterComponent implements OnInit {
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.registerForm.valueChanges.subscribe(val => console.log(val));
@@ -57,10 +64,12 @@ export class RegisterComponent implements OnInit {
       this.authService.register(payload).subscribe({
         next: (res) => {
           console.log('Rejestracja powiodła się', res);
+          this.toastService.success('Konto zostało utworzone! Możesz się zalogować.');
           this.router.navigate(['/login']);
         },
         error: (err) => {
           console.error('Rejestracja nie powiodła się', err);
+          this.toastService.error('Błąd rejestracji. Spróbuj użyć innego emaila.');
         }
       });
     }

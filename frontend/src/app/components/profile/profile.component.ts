@@ -2,39 +2,42 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ListingsService } from '../../services/listings.service';
 import { Router, RouterLink } from '@angular/router';
-import { DatePipe, AsyncPipe, CurrencyPipe } from '@angular/common';
-import { map, Observable, shareReplay } from 'rxjs';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { Listing } from '../../interfaces/listing.interface';
+import { ToastService } from '../../services/toast.service';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [RouterLink, DatePipe, AsyncPipe, CurrencyPipe, MatIconModule],
+  imports: [RouterLink, DatePipe, CurrencyPipe, MatIconModule],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
 })
 export class ProfileComponent implements OnInit {
-  userListings$: Observable<Listing[]> | undefined;
-  userListingsCount$: Observable<number> | undefined;
+  userListings: Listing[] = [];
+  isLoading = true;
 
   constructor(
     public authService: AuthService,
     private listingsService: ListingsService,
-    private router: Router
+    private router: Router,
+    private toastService: ToastService
   ) { }
 
   ngOnInit(): void {
     const currentUser = this.authService.user;
     if (currentUser) {
-      const allListings$ = this.listingsService.getListings().pipe(shareReplay(1));
-
-      this.userListings$ = allListings$.pipe(
-        map(listings => listings.filter(l => l.userId === currentUser.id))
-      );
-
-      this.userListingsCount$ = this.userListings$.pipe(
-        map(listings => listings.length)
-      );
+      this.listingsService.getListings().subscribe({
+        next: (listings) => {
+          this.userListings = listings.filter(l => l.userId === currentUser.id);
+          this.isLoading = false;
+        },
+        error: () => {
+          this.toastService.error('Nie udało się pobrać Twoich ogłoszeń.');
+          this.isLoading = false;
+        }
+      });
     }
   }
 

@@ -59,7 +59,8 @@
             <div class="footer-actions">
                 @if (authService.user?.id === listing.userId) {
                 <div class="author-actions">
-                    <button class="btn edit-btn" [routerLink]="['/edit-listing', listing.id]">
+                    <button class="btn edit-btn" [routerLink]="['/edit-listing', listing.id]"
+                        [state]="{ from: returnUrl === '/profile' ? 'profile' : 'main' }">
                         <mat-icon>edit</mat-icon> Edytuj
                     </button>
                     <button class="btn delete-btn" (click)="deleteListing()">

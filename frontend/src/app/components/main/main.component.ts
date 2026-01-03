@@ -5,6 +5,7 @@ import { Listing } from '../../interfaces/listing.interface';
 import { RouterLink } from '@angular/router';
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-main',
@@ -72,12 +73,22 @@ export class MainComponent implements OnInit {
 
   totalPages = computed(() => Math.ceil(this.filteredAndSortedListings().length / this.pageSize()));
 
-  constructor(public authService: AuthService, private listingsService: ListingsService) { }
+  constructor(
+    public authService: AuthService,
+    private listingsService: ListingsService,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
-    this.listingsService.getListings().subscribe(data => {
-      this.listings.set(data);
-      this.isLoading.set(false);
+    this.listingsService.getListings().subscribe({
+      next: (data) => {
+        this.listings.set(data);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.toastService.error('Nie udało się pobrać ogłoszeń. Spróbuj odświeżyć stronę.');
+        this.isLoading.set(false);
+      }
     });
   }
 
