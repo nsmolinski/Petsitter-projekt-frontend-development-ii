@@ -34,6 +34,7 @@ export class AuthService {
             tap((response: any) => {
                 this.isLoggedInSubject.next(true);
                 this.userSubject.next(response.user);
+                localStorage.setItem('accessToken', response.accessToken);
                 localStorage.setItem('user', JSON.stringify(response.user));
             })
         );

@@ -8,5 +8,5 @@ export interface Listing {
     date: string;
     price: number;
     details: string;
-    user: User;
+    user?: User;
 }

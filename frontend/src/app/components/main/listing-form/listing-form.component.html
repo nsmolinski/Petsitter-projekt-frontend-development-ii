@@ -1,0 +1,80 @@
+<div class="wrapper">
+    <div class="form-cont">
+        <form [formGroup]="listingForm" class="listing-form">
+            <h2 class="form-title">{{ isEditMode ? 'Edytuj ogłoszenie' : 'Dodaj nowe ogłoszenie' }}</h2>
+
+            <div class="user-form">
+                <div formGroupName="general">
+                    <div class="form-field">
+                        <label for="description">Rodzaj usługi (Tytuł)*</label>
+                        <input type="text" id="description" formControlName="description" class="form-input"
+                            placeholder="np. Wyprowadzanie psów popołudniami">
+                        @if(listingForm.controls.general.controls.description.invalid &&
+                        listingForm.controls.general.controls.description.touched){
+                        <div class="errors">
+                            @if(listingForm.controls.general.controls.description.errors?.['required']){
+                            Tytuł jest wymagany
+                            }
+                            @else if(listingForm.controls.general.controls.description.errors?.['minlength']){
+                            Tytuł musi mieć przynajmniej 5 znaków
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="form-field">
+                        <label for="type">Zwierzę pod opieką*</label>
+                        <select id="type" formControlName="type" class="form-input">
+                            <option value="dog">Pies</option>
+                            <option value="cat">Kot</option>
+                            <option value="parrot">Papuga</option>
+                            <option value="other">Inne</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="price">Stawka za usługę (PLN)*</label>
+                        <input type="number" id="price" formControlName="price" class="form-input" placeholder="np. 50">
+                        @if(listingForm.controls.general.controls.price.invalid &&
+                        listingForm.controls.general.controls.price.touched){
+                        <div class="errors">
+                            @if(listingForm.controls.general.controls.price.errors?.['required']){
+                            Stawka jest wymagana
+                            }
+                            @else if(listingForm.controls.general.controls.price.errors?.['min']){
+                            Stawka nie może być ujemna
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <div formGroupName="details">
+                    <div class="form-field">
+                        <label for="content">Szczegóły opieki*</label>
+                        <textarea id="content" formControlName="content" class="form-input" rows="5"
+                            placeholder="Opisz jakiej opieki potrzebujesz, w jakie dni/godziny, jakie są przyzwyczajenia Twojego pupila..."></textarea>
+                        @if(listingForm.controls.details.controls.content.invalid &&
+                        listingForm.controls.details.controls.content.touched){
+                        <div class="errors">
+                            @if(listingForm.controls.details.controls.content.errors?.['required']){
+                            Szczegółowy opis jest wymagany
+                            }
+                            @else if(listingForm.controls.details.controls.content.errors?.['minlength']){
+                            Opis musi mieć przynajmniej 10 znaków
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" (click)="submit()" class="btn submit-btn" [disabled]="isLoading">
+                    {{ isEditMode ? 'Zapisz zmiany' : 'Dodaj ogłoszenie' }}
+                </button>
+                <button type="button" routerLink="/" class="btn cancel-btn">Anuluj</button>
+            </div>
+        </form>
+    </div>
+</div>

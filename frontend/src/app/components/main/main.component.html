@@ -18,14 +18,21 @@
                 </select>
                 <div class="checkbox-control">
                     <input type="checkbox" id="hideExpensive" (change)="onHideExpensiveChange($event)">
-                    <label for="hideExpensive">Tylko tanie (< 40zł)</label>
+                    <label for="hideExpensive">Stawka < 40zł</label>
                 </div>
             </div>
         </div>
 
         @if (!isLoading()) {
         <div class="header-row">
-            <h1>Lista ogłoszeń ({{ filteredAndSortedListings().length }})</h1>
+            <div class="header-title">
+                <h1>Lista ogłoszeń ({{ filteredAndSortedListings().length }})</h1>
+                @if (authService.user) {
+                <button class="btn add-btn" routerLink="/add-listing">
+                    <mat-icon>add</mat-icon> Dodaj ogłoszenie
+                </button>
+                }
+            </div>
             <div class="sort-controls">
                 <label for="sortCriteria">Sortuj:</label>
                 <select id="sortCriteria" [value]="sortCriteria()" (change)="onSortChange($event)">
@@ -60,7 +67,7 @@
                     <br>
                     <small>Data: {{ listing.date | date:'fullDate' }}</small>
                     <br>
-                    <small>Cena: {{ listing.price | currency:'PLN':'symbol':'1.0-2' }}</small>
+                    <small>Stawka: {{ listing.price | currency:'PLN':'symbol':'1.0-2' }}</small>
                 </div>
                 <div>
                     <button class="btn details-btn" routerLink="/listing-details/{{ listing.id }}">

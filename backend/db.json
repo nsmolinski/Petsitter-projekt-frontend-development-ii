@@ -59,13 +59,13 @@
   ],
   "listings": [
     {
-      "id": 1,
       "description": "Potrzebna opieka nad psem",
       "type": "dog",
-      "date": "2026-01-05T10:00:00.000Z",
       "price": 50,
       "details": "Szukam osoby do petsittingu dla psa w czasie mojej nieobecności w ciągu dnia. Opieka polegałaby głównie na wyprowadzaniu psa na spacery, karmieniu oraz spędzeniu z nim czasu. Pies jest łagodny, dobrze reaguje na ludzi i inne psy. Opieka odbywałaby się w moim mieszkaniu.",
-      "userId": 4
+      "userId": 4,
+      "date": "2026-01-03",
+      "id": 1
     },
     {
       "id": 2,
@@ -84,6 +84,15 @@
       "price": 25,
       "details": "Szukam osoby do petsittingu papugi, polegającego na codziennych wizytach. Do obowiązków należeć będzie karmienie, wymiana wody oraz krótki kontakt z ptakiem. Papuga jest oswojona i przyzwyczajona do obecności ludzi. Opieka odbywa się w miejscu zamieszkania właściciela.",
       "userId": 3
+    },
+    {
+      "description": "Wyprowadź Burka na spacer",
+      "type": "dog",
+      "price": 100,
+      "details": "Dzień dobry, szukam opieki dla Burka na dzisiejsze popołudnie, jadę do pracy na 5 godzin i potrzebuję, aby ktoś się nim zajął.",
+      "userId": 4,
+      "date": "2026-01-03",
+      "id": 4
     }
   ]
 }

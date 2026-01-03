@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin, map, catchError, of } from 'rxjs';
 import { Listing } from '../interfaces/listing.interface';
-import { User } from '../interfaces/user.interface';
 
 @Injectable({
     providedIn: 'root'
@@ -13,14 +12,7 @@ export class ListingsService {
     constructor(private http: HttpClient) { }
 
     getListings(): Observable<Listing[]> {
-        return forkJoin({
-            listings: this.http.get<Listing[]>(`${this.apiUrl}/listings`),
-            users: this.http.get<User[]>(`${this.apiUrl}/users`).pipe(catchError(() => of([])))
-        }).pipe(
-            map(({ listings, users }) => listings.map(listing => ({
-                ...listing,
-                user: users.find(u => u.id === listing.userId) || { username: 'Nieznany', email: '', id: 0, date: '', phones: [] } as any
-            }))),
+        return this.http.get<Listing[]>(`${this.apiUrl}/listings?_expand=user`).pipe(
             catchError(error => {
                 console.error('Błąd pobierania danych:', error);
                 return of([]);
@@ -29,14 +21,18 @@ export class ListingsService {
     }
 
     getListingById(id: number): Observable<Listing> {
-        return forkJoin({
-            listing: this.http.get<Listing>(`${this.apiUrl}/listings/${id}`),
-            users: this.http.get<User[]>(`${this.apiUrl}/users`).pipe(catchError(() => of([])))
-        }).pipe(
-            map(({ listing, users }) => ({
-                ...listing,
-                user: users.find(u => u.id === listing.userId) || { username: 'Nieznany', email: '', id: 0, date: '', phones: [] } as any
-            }))
-        );
+        return this.http.get<Listing>(`${this.apiUrl}/listings/${id}?_expand=user`);
+    }
+
+    addListing(listing: Partial<Listing>): Observable<Listing> {
+        return this.http.post<Listing>(`${this.apiUrl}/listings`, listing);
+    }
+
+    updateListing(id: number, listing: Partial<Listing>): Observable<Listing> {
+        return this.http.put<Listing>(`${this.apiUrl}/listings/${id}`, listing);
+    }
+
+    deleteListing(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/listings/${id}`);
     }
 }

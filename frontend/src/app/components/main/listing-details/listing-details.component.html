@@ -16,7 +16,7 @@
                 <span class="value">{{ listing.date | date:'fullDate' }}</span>
             </div>
             <div class="info-row">
-                <span class="label">Cena:</span>
+                <span class="label">Stawka:</span>
                 <span class="value">{{ listing.price | currency:'PLN':'symbol':'1.0-2' }}</span>
             </div>
             <div class="info-row">
@@ -56,9 +56,21 @@
         </div>
 
         <div class="card-footer">
-            <button class="btn back-btn" [routerLink]="returnUrl">
-                &larr; {{ returnLabel }}
-            </button>
+            <div class="footer-actions">
+                @if (authService.user?.id === listing.userId) {
+                <div class="author-actions">
+                    <button class="btn edit-btn" [routerLink]="['/edit-listing', listing.id]">
+                        <mat-icon>edit</mat-icon> Edytuj
+                    </button>
+                    <button class="btn delete-btn" (click)="deleteListing()">
+                        <mat-icon>delete</mat-icon> Usuń
+                    </button>
+                </div>
+                }
+                <button class="btn back-btn" [routerLink]="returnUrl">
+                    &larr; {{ returnLabel }}
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -67,4 +79,11 @@
     <mat-icon class="spinner">refresh</mat-icon>
     <p>Ładowanie szczegółów...</p>
 </div>
+}
+
+@if (showDeleteModal) {
+<app-confirm-modal title="Usuwanie ogłoszenia"
+    message="Czy na pewno chcesz usunąć to ogłoszenie? Tej operacji nie można cofnąć." confirmText="Usuń ogłoszenie"
+    cancelText="Anuluj" [isDanger]="true" (confirmed)="confirmDelete()" (cancelled)="cancelDelete()">
+</app-confirm-modal>
 }

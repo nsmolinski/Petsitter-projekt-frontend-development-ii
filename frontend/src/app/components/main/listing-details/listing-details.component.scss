@@ -124,6 +124,19 @@
     display: flex;
     justify-content: flex-end;
     margin-top: auto;
+
+    .footer-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .author-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
 }
 
 .btn {
@@ -132,18 +145,61 @@
     border: none;
     font-size: 1rem;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: all 0.2s;
     font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    mat-icon {
+        font-size: 1.2rem;
+        width: 1.2rem;
+        height: 1.2rem;
+    }
 
     &.back-btn {
-        background: transparent;
+        background: white;
         color: #666;
         border: 1px solid #ddd;
 
         &:hover {
             background: #f0f0f0;
             color: #333;
+            transform: translateX(-3px);
+        }
+    }
+
+    &.edit-btn {
+        background: #667eea;
+        color: white;
+
+        &:hover {
+            background: #764ba2;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+    }
+
+    &.delete-btn {
+        background: #fff5f5;
+        color: #e74c3c;
+        border: 1px solid #fed7d7;
+
+        &:hover {
+            background: #fee2e2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.1);
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .card-footer .footer-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        .author-actions {
+            flex-direction: column;
         }
     }
 }
