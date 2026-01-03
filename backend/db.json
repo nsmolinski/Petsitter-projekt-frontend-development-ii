@@ -55,6 +55,19 @@
         }
       ],
       "id": 4
+    },
+    {
+      "email": "paty@pl.com",
+      "password": "$2a$10$6cJ7iujzDUanJjEzfOTPqeXnXeSXLEktET7J3MUDYyNTLJZBvdFbC",
+      "username": "user313",
+      "date": "2001-03-09T23:00:00.000Z",
+      "phones": [
+        {
+          "country": "+48",
+          "phone_number": "312231231123"
+        }
+      ],
+      "id": 5
     }
   ],
   "listings": [
@@ -93,6 +106,15 @@
       "userId": 4,
       "date": "2026-01-03",
       "id": 4
+    },
+    {
+      "description": "Chciałbym znaleźć kogoś kto zajmie sie psem",
+      "type": "dog",
+      "price": 15,
+      "details": "Dzis na godzine chce zostawic ci psa do opieki",
+      "userId": 1,
+      "date": "2026-01-03",
+      "id": 5
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { PhonesForm, RegisterForm, UserForm } from './register-form-interface';
@@ -25,16 +25,13 @@ import { ToastService } from '../../services/toast.service';
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
 })
-export class RegisterComponent implements OnInit {
+export class RegisterComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
     private toastService: ToastService
   ) { }
 
-  ngOnInit(): void {
-    this.registerForm.valueChanges.subscribe(val => console.log(val));
-  }
   countries = Countries;
   showPassword: boolean = false;
   registerForm: FormGroup<RegisterForm> = new FormGroup({
@@ -53,7 +50,6 @@ export class RegisterComponent implements OnInit {
   });
   submit() {
     if (this.registerForm.valid) {
-      console.log('Formularz poprawny:', this.registerForm.value);
       //spłaszczenie tablicy
       const formValue = this.registerForm.value;
       const payload = {
@@ -63,18 +59,15 @@ export class RegisterComponent implements OnInit {
 
       this.authService.register(payload).subscribe({
         next: (res) => {
-          console.log('Rejestracja powiodła się', res);
           this.toastService.success('Konto zostało utworzone! Możesz się zalogować.');
           this.router.navigate(['/login']);
         },
         error: (err) => {
-          console.error('Rejestracja nie powiodła się', err);
           this.toastService.error('Błąd rejestracji. Spróbuj użyć innego emaila.');
         }
       });
     }
     else {
-      console.log('Formularz niepoprawny!');
       this.registerForm.markAllAsTouched();
     }
   }
