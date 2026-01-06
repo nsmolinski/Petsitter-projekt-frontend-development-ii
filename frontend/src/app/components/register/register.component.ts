@@ -35,7 +35,7 @@ export class RegisterComponent {
 
   countries = Countries;
   showPassword: boolean = false;
-  registerForm: FormGroup<RegisterForm> = new FormGroup({
+  registerForm = new FormGroup<RegisterForm>({
     user: new FormGroup<UserForm>({
       username: new FormControl<string | null>('', [Validators.required, Validators.minLength(4),]),
       email: new FormControl<string | null>('', [Validators.required, Validators.email]),
@@ -65,7 +65,7 @@ export class RegisterComponent {
         email: userData.email ?? '',
         password: userData.password ?? '',
         date: userData.date ? userData.date.toISOString() : new Date().toISOString(),
-        phones: phonesData.map(phone => ({
+        phones: phonesData.map((phone) => ({
           country: phone.country ?? '',
           phone_number: phone.phone_number ?? ''
         }))
@@ -80,7 +80,7 @@ export class RegisterComponent {
           if (!err.status || err.status === 0) {
             this.toastService.error('Nie można połączyć się z serwerem.');
           } else if (err.status === 400) {
-            this.toastService.error('Email jest już zajęty. Spróbuj użyć innego adresu email.')
+            this.toastService.error('Email jest już zajęty. Spróbuj użyć innego adresu email.');
           } else if (err.status === 500) {
             this.toastService.error('Wystąpił błąd serwera. Spróbuj ponownie później.');
           } else {
@@ -103,10 +103,10 @@ export class RegisterComponent {
         country: new FormControl<string | null>('+48', Validators.required),
         phone_number: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
       })
-    )
+    );
   }
   deletePhoneNumber(index: number) {
-    this.registerForm.controls.phones.removeAt(index)
+    this.registerForm.controls.phones.removeAt(index);
   }
 
 }

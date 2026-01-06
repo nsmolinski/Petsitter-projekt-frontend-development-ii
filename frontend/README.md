@@ -1,59 +1,161 @@
-# Frontend
+# Frontend - PetSitter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+Aplikacja frontendowa napisana w Angular 20+ do zarządzania ogłoszeniami dotyczącymi opieki nad zwierzętami.
 
-## Development server
+## Wymagania środowiskowe
 
-To start a local development server, run:
+### Wymagane oprogramowanie:
+- **Node.js** w wersji 18.x lub wyższej
+- **npm** w wersji 9.x lub wyższej (lub **yarn** w wersji 1.22+)
+- **Angular CLI** w wersji 20.3.8 lub wyższej
+
+### Sprawdzenie wersji:
+```bash
+node --version    # Powinno zwrócić v18.x lub wyższe
+npm --version     # Powinno zwrócić 9.x lub wyższe
+```
+
+## Instalacja zależności
+
+Przed uruchomieniem aplikacji należy zainstalować wszystkie wymagane zależności:
+
+```bash
+npm install
+```
+
+Lub jeśli używasz yarn:
+```bash
+yarn install
+```
+
+## Uruchomienie aplikacji
+
+### Tryb deweloperski
+
+Aby uruchomić serwer deweloperski, wykonaj:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Lub:
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Aplikacja będzie dostępna pod adresem: `http://localhost:4200/`
+
+Aplikacja automatycznie przeładuje się po wprowadzeniu zmian w plikach źródłowych.
+
+### Uruchomienie z określonym portem
 
 ```bash
-ng generate --help
+ng serve --port 4200
 ```
 
-## Building
+## Budowanie aplikacji
 
-To build the project run:
+### Budowanie produkcyjne
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Lub:
 
-## Running unit tests
+```bash
+npm run build
+```
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Zbudowane pliki znajdą się w katalogu `dist/`. Produkcyjna wersja jest zoptymalizowana pod kątem wydajności.
+
+### Budowanie w trybie deweloperskim
+
+```bash
+ng build --configuration development
+```
+
+## Uruchomienie testów
+
+### Testy jednostkowe
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Lub:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Linting
 
-## Additional Resources
+```bash
+npm run lint
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Stylelint (SCSS)
+
+```bash
+npm run lintstyle
+```
+
+## Struktura projektu
+
+```
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── components/      # Komponenty aplikacji
+│   │   ├── services/        # Serwisy (API, auth, toast)
+│   │   ├── interfaces/      # Interfejsy TypeScript
+│   │   ├── guards/          # Route guards
+│   │   └── interceptors/    # HTTP interceptors
+│   └── main.ts             # Punkt wejścia aplikacji
+├── public/                  # Pliki statyczne
+├── angular.json             # Konfiguracja Angular
+├── package.json             # Zależności projektu
+└── tsconfig.json            # Konfiguracja TypeScript
+```
+
+## Główne zależności
+
+- **@angular/core**: ^20.3.0 - Framework Angular
+- **@angular/material**: ^20.2.14 - Komponenty UI Material Design
+- **rxjs**: ~7.8.0 - Biblioteka reaktywna
+- **@angular/forms**: ^20.3.0 - Reactive Forms
+
+## Konfiguracja
+
+Aplikacja wymaga działającego backendu na porcie 3000. Upewnij się, że backend jest uruchomiony przed startem frontendu.
+
+URL API backendu: `http://localhost:3000`
+
+## Dodatkowe informacje
+
+Aplikacja wykorzystuje:
+- Standalone components (Angular 20+)
+- Reactive Forms z pełnym typowaniem
+- RxJS do zarządzania strumieniami danych
+- Angular Material do komponentów UI
+- SCSS do stylowania
+
+## Rozwiązywanie problemów
+
+### Błędy podczas instalacji
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Port już zajęty
+```bash
+ng serve --port 4201
+```
+
+### Problemy z cache
+```bash
+ng cache clean
+```

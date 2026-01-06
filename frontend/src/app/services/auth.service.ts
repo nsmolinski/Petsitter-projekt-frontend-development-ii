@@ -32,7 +32,8 @@ export class AuthService {
 
     private getUserFromStorage(): User | null {
         const user = localStorage.getItem('user');
-        return user ? JSON.parse(user) as User : null;
+        
+return user ? JSON.parse(user) as User : null;
     }
 
     login(credentials: LoginCredentials): Observable<LoginResponse> {

@@ -34,7 +34,7 @@ export class ProfileComponent implements OnInit {
     if (currentUser) {
       this.listingsService.getListings().subscribe({
         next: (listings) => {
-          this.userListings = listings.filter(l => l.userId === currentUser.id);
+          this.userListings = listings.filter((l) => l.userId === currentUser.id);
           this.isLoading = false;
         },
         error: (err: HttpErrorResponse) => {

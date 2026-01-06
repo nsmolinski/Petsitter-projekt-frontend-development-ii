@@ -32,16 +32,16 @@ export class MainComponent implements OnInit {
     let list = [...this.listings()];
 
     if (this.searchTerm()) {
-      list = list.filter(l =>
+      list = list.filter((l) =>
         l.description.toLowerCase().includes(this.searchTerm().toLowerCase()) ||
         (l.user?.username?.toLowerCase().includes(this.searchTerm().toLowerCase()) ?? false)
       );
     }
     if (this.typeFilter() !== 'all') {
-      list = list.filter(l => l.type === this.typeFilter());
+      list = list.filter((l) => l.type === this.typeFilter());
     }
     if (this.hideExpensive()) {
-      list = list.filter(l => l.price < 40);
+      list = list.filter((l) => l.price < 40);
     }
 
     const criteria = this.sortCriteria();
@@ -60,7 +60,8 @@ export class MainComponent implements OnInit {
           comparison = a.price - b.price;
           break;
       }
-      return order === 'asc' ? comparison : -comparison;
+      
+return order === 'asc' ? comparison : -comparison;
     });
 
     return list;
@@ -69,7 +70,8 @@ export class MainComponent implements OnInit {
   paginatedListings = computed(() => {
     const list = this.filteredAndSortedListings();
     const startIndex = (this.currentPage() - 1) * this.pageSize();
-    return list.slice(startIndex, startIndex + this.pageSize());
+    
+return list.slice(startIndex, startIndex + this.pageSize());
   });
 
   totalPages = computed(() => Math.ceil(this.filteredAndSortedListings().length / this.pageSize()));
@@ -125,13 +127,13 @@ export class MainComponent implements OnInit {
 
   nextPage(): void {
     if (this.currentPage() < this.totalPages()) {
-      this.currentPage.update(p => p + 1);
+      this.currentPage.update((p) => p + 1);
     }
   }
 
   prevPage(): void {
     if (this.currentPage() > 1) {
-      this.currentPage.update(p => p - 1);
+      this.currentPage.update((p) => p - 1);
     }
   }
 
@@ -141,6 +143,6 @@ export class MainComponent implements OnInit {
   }
 
   toggleSortOrder(): void {
-    this.sortOrder.update(order => order === 'asc' ? 'desc' : 'asc');
+    this.sortOrder.update((order) => order === 'asc' ? 'desc' : 'asc');
   }
 }

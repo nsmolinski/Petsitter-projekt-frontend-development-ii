@@ -6,7 +6,7 @@ import { authGuard } from './guards/auth.guard';
 import { NotFoundComponent } from './components/not-found/not-found.component';
 
 export const routes: Routes = [
-    { path: '', loadChildren: () => import('./components/main/main.routes').then(m => m.mainRoutes) },
+    { path: '', loadChildren: () => import('./components/main/main.routes').then((m) => m.mainRoutes) },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },

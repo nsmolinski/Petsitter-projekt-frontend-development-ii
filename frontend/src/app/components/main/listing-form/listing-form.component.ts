@@ -65,7 +65,8 @@ export class ListingFormComponent implements OnInit {
       next: (listing) => {
         if (listing.userId !== this.authService.user?.id) {
           this.router.navigate(['/']);
-          return;
+          
+return;
         }
 
         this.listingForm.patchValue({
@@ -97,7 +98,8 @@ export class ListingFormComponent implements OnInit {
   submit(): void {
     if (this.listingForm.invalid) {
       this.listingForm.markAllAsTouched();
-      return;
+      
+return;
     }
 
     const formValue = this.listingForm.getRawValue();

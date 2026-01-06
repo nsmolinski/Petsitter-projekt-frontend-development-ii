@@ -15,7 +15,7 @@ export class ToastService {
 
   show(message: string, type: 'success' | 'error' | 'info' | 'warning' = 'info'): void {
     const id = this.nextId++;
-    this.toasts.update(toasts => [...toasts, { id, message, type }]);
+    this.toasts.update((toasts) => [...toasts, { id, message, type }]);
 
     setTimeout(() => {
       this.remove(id);
@@ -35,6 +35,6 @@ export class ToastService {
   }
 
   remove(id: number): void {
-    this.toasts.update(toasts => toasts.filter(t => t.id !== id));
+    this.toasts.update((toasts) => toasts.filter((t) => t.id !== id));
   }
 }

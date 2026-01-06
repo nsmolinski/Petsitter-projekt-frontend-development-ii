@@ -23,7 +23,7 @@ export class LoginComponent {
     private toastService: ToastService
   ) { }
 
-  loginForm: FormGroup<LoginForm> = new FormGroup({
+  loginForm = new FormGroup<LoginForm>({
     email: new FormControl<string | null>('', [Validators.required, Validators.email]),
     password: new FormControl<string | null>('', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/)])
   });
