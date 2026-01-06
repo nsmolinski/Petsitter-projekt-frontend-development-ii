@@ -82,7 +82,9 @@ export class ListingFormComponent implements OnInit {
       },
       error: (err) => {
         this.isLoading = false;
-        if (err.status === 404) {
+        if (!err.status || err.status === 0) {
+          this.toastService.error('Nie można połączyć się z serwerem.');
+        } else if (err.status === 404) {
           this.toastService.error('Nie znaleziono ogłoszenia do edycji.');
         } else {
           this.toastService.error('Wystąpił błąd podczas ładowania ogłoszenia.');
@@ -117,7 +119,9 @@ export class ListingFormComponent implements OnInit {
           });
         },
         error: (err) => {
-          if (err.status === 404) {
+          if (!err.status || err.status === 0) {
+            this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
+          } else if (err.status === 404) {
             this.toastService.error('Ogłoszenie już nie istnieje.');
             this.router.navigate(['/']);
           } else if (err.status === 403) {
@@ -136,7 +140,11 @@ export class ListingFormComponent implements OnInit {
           });
         },
         error: (err) => {
-          this.toastService.error('Wystąpił błąd podczas dodawania ogłoszenia.');
+          if (!err.status || err.status === 0) {
+            this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
+          } else {
+            this.toastService.error('Wystąpił błąd podczas dodawania ogłoszenia.');
+          }
         }
       });
     }

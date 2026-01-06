@@ -6,7 +6,24 @@
                 {{ authService.user?.username?.charAt(0) || 'U' }}
             </div>
             <div class="user-details">
-                <h1>{{ authService.user?.username }}</h1>
+                @if (isEditingUsername) {
+                <div class="username-edit">
+                    <input type="text" id="username-edit" name="username-edit" [(ngModel)]="editedUsername" class="username-input">
+                    <button class="btn-icon save-btn" (click)="saveUsername()" title="Zapisz">
+                        <mat-icon>check</mat-icon>
+                    </button>
+                    <button class="btn-icon cancel-btn" (click)="cancelEditUsername()" title="Anuluj">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+                } @else {
+                <h1>
+                    {{ authService.user?.username }}
+                    <button class="btn-icon edit-btn" (click)="startEditUsername()" title="Edytuj nazwę">
+                        <mat-icon>edit</mat-icon>
+                    </button>                                                  
+                </h1>
+                }
                 <p class="email">{{ authService.user?.email }}</p>
                 <p class="member-since">Data urodzenia: {{ authService.user?.date | date:'longDate' }}</p>
             </div>

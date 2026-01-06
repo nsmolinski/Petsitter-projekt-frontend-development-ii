@@ -7,10 +7,10 @@
     <div class="listings">
         <div class="filters-row">
             <div class="search-box">
-                <input type="text" placeholder="Szukaj ogłoszeń lub autorów..." (input)="onSearchChange($event)">
+                <input type="text" id="search" name="search" placeholder="Szukaj ogłoszeń lub autorów..." (input)="onSearchChange($event)">
             </div>
             <div class="filter-controls">
-                <select (change)="onTypeFilterChange($event)">
+                <select id="typeFilter" name="typeFilter" (change)="onTypeFilterChange($event)">
                     <option value="all">Wszystkie zwierzęta</option>
                     <option value="dog">Psy</option>
                     <option value="cat">Koty</option>
@@ -49,7 +49,7 @@
         <div class="pagination-header">
             <div class="page-size">
                 Pokaż:
-                <select [value]="pageSize()" (change)="onPageSizeChange($event)">
+                <select id="pageSize" name="pageSize" [value]="pageSize()" (change)="onPageSizeChange($event)">
                     <option value="1">1 na stronę</option>
                     <option value="2">2 na stronę</option>
                     <option value="5">5 na stronę</option>

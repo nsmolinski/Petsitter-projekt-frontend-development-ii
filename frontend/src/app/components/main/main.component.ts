@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ToastService } from '../../services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-main',
@@ -85,8 +86,14 @@ export class MainComponent implements OnInit {
         this.listings.set(data);
         this.isLoading.set(false);
       },
-      error: () => {
-        this.toastService.error('Nie udało się pobrać ogłoszeń. Spróbuj odświeżyć stronę.');
+      error: (err: HttpErrorResponse) => {
+        if (!err.status || err.status === 0) {
+          this.toastService.error('Nie można połączyć się z serwerem.');
+        } else if (err.status === 500) {
+          this.toastService.error('Wystąpił błąd serwera. Spróbuj ponownie później.');
+        } else {
+          this.toastService.error('Nie udało się pobrać ogłoszeń. Spróbuj odświeżyć stronę.');
+        }
         this.isLoading.set(false);
       }
     });

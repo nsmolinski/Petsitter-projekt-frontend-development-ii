@@ -1,12 +1,12 @@
 import { User } from './user.interface';
 
 export interface Listing {
-    id: number;
-    description: string;
-    type: string;
-    userId: number;
-    date: string;
-    price: number;
-    details: string;
-    user?: User;
+    readonly id: number;
+    readonly description: string;
+    readonly type: string;
+    readonly userId: number;
+    readonly date: string;
+    readonly price: number;
+    readonly details: string;
+    readonly user?: User;
 }

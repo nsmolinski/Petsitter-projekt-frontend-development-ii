@@ -12,6 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { dateValidator } from './validate_date';
 import { ToastService } from '../../services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-register',
@@ -51,10 +52,23 @@ export class RegisterComponent {
   submit() {
     if (this.registerForm.valid) {
       //spłaszczenie tablicy
-      const formValue = this.registerForm.value;
+      const formValue = this.registerForm.getRawValue();
+      const userData = formValue.user;
+      const phonesData = formValue.phones;
+      
+      if (!userData || !phonesData) {
+        return;
+      }
+
       const payload = {
-        ...formValue.user,
-        phones: formValue.phones
+        username: userData.username ?? '',
+        email: userData.email ?? '',
+        password: userData.password ?? '',
+        date: userData.date ? userData.date.toISOString() : new Date().toISOString(),
+        phones: phonesData.map(phone => ({
+          country: phone.country ?? '',
+          phone_number: phone.phone_number ?? ''
+        }))
       };
 
       this.authService.register(payload).subscribe({
@@ -62,8 +76,16 @@ export class RegisterComponent {
           this.toastService.success('Konto zostało utworzone! Możesz się zalogować.');
           this.router.navigate(['/login']);
         },
-        error: (err) => {
-          this.toastService.error('Błąd rejestracji. Spróbuj użyć innego emaila.');
+        error: (err: HttpErrorResponse) => {
+          if (!err.status || err.status === 0) {
+            this.toastService.error('Nie można połączyć się z serwerem.');
+          } else if (err.status === 400) {
+            this.toastService.error('Email jest już zajęty. Spróbuj użyć innego adresu email.')
+          } else if (err.status === 500) {
+            this.toastService.error('Wystąpił błąd serwera. Spróbuj ponownie później.');
+          } else {
+            this.toastService.error('Błąd rejestracji. Spróbuj ponownie.');
+          }
         }
       });
     }

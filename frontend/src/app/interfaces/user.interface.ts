@@ -1,10 +1,12 @@
+export interface Phone {
+    readonly country: string;
+    readonly phone_number: string;
+}
+
 export interface User {
-    id: number;
-    username: string;
-    email: string;
-    date: string;
-    phones: {
-        country: string;
-        phone_number: string;
-    }[];
+    readonly id: number;
+    readonly username: string;
+    readonly email: string;
+    readonly date: string;
+    readonly phones: readonly Phone[];
 }

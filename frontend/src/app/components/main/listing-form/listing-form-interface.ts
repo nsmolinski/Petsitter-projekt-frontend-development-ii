@@ -1,16 +1,16 @@
 import { FormControl, FormGroup } from '@angular/forms';
 
 export interface ListingForm {
-    general: FormGroup<GeneralInfoForm>;
-    details: FormGroup<DetailsForm>;
+    readonly general: FormGroup<GeneralInfoForm>;
+    readonly details: FormGroup<DetailsForm>;
 }
 
 export interface GeneralInfoForm {
-    description: FormControl<string>;
-    type: FormControl<string>;
-    price: FormControl<number>;
+    readonly description: FormControl<string>;
+    readonly type: FormControl<string>;
+    readonly price: FormControl<number>;
 }
 
 export interface DetailsForm {
-    content: FormControl<string>;
+    readonly content: FormControl<string>;
 }

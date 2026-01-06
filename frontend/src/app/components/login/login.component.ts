@@ -5,6 +5,7 @@ import { FormGroup, ReactiveFormsModule, FormControl, Validators } from '@angula
 import { LoginForm } from './login-form-interface';
 import { MatIconModule } from '@angular/material/icon';
 import { ToastService } from '../../services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -28,14 +29,30 @@ export class LoginComponent {
   });
   submit() {
     if (this.loginForm.valid) {
-      this.authService.login(this.loginForm.value).subscribe({
+      const formValue = this.loginForm.getRawValue();
+      this.authService.login({
+        email: formValue.email ?? '',
+        password: formValue.password ?? ''
+      }).subscribe({
         next: (response) => {
           localStorage.setItem('accessToken', response.accessToken);
           this.toastService.success('Zalogowano pomyślnie!');
           this.router.navigate(['/']);
         },
-        error: (err) => {
-          this.toastService.error('Błędny email lub hasło.');
+        error: (err: HttpErrorResponse) => {
+          if (!err.status || err.status === 0) {
+            // Błąd połączenia z backendem
+            this.toastService.error('Nie można połączyć się z serwerem.');
+          } else if (err.status === 400) {
+            // Błąd autoryzacji
+            this.toastService.error('Błędny email lub hasło.');
+          } else if (err.status === 500) {
+            // Błąd serwera
+            this.toastService.error('Wystąpił błąd serwera. Spróbuj ponownie później.');
+          } else {
+            // Inne błędy
+            this.toastService.error('Wystąpił błąd podczas logowania. Spróbuj ponownie.');
+          }
         }
       });
     }

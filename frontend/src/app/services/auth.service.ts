@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, BehaviorSubject, throwError } from 'rxjs';
-import { tap, catchError } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { ToastService } from './toast.service';
+import { User } from '../interfaces/user.interface';
+import { LoginCredentials, LoginResponse, RegisterData, UpdateUserData } from '../interfaces/auth.interface';
 
 @Injectable({
     providedIn: 'root'
@@ -12,10 +14,10 @@ export class AuthService {
     private isLoggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
     public isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
-    private userSubject = new BehaviorSubject<any>(this.getUserFromStorage());
+    private userSubject = new BehaviorSubject<User | null>(this.getUserFromStorage());
     public user$ = this.userSubject.asObservable();
 
-    get user(): any {
+    get user(): User | null {
         return this.userSubject.value;
     }
 
@@ -24,35 +26,38 @@ export class AuthService {
         private toastService: ToastService
     ) { }
 
-    private handleError(error: HttpErrorResponse) {
-        console.error(`AuthService Błąd (${error.status}):`, error.message);
-        return throwError(() => error);
-    }
-
     private hasToken(): boolean {
         return !!localStorage.getItem('accessToken');
     }
 
-    private getUserFromStorage(): any {
+    private getUserFromStorage(): User | null {
         const user = localStorage.getItem('user');
-        return user ? JSON.parse(user) : null;
+        return user ? JSON.parse(user) as User : null;
     }
 
-    login(credentials: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
-            tap((response: any) => {
+    login(credentials: LoginCredentials): Observable<LoginResponse> {
+        return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials).pipe(
+            tap((response: LoginResponse) => {
                 this.isLoggedInSubject.next(true);
                 this.userSubject.next(response.user);
                 localStorage.setItem('accessToken', response.accessToken);
                 localStorage.setItem('user', JSON.stringify(response.user));
-            }),
-            catchError(this.handleError)
+            })
         );
     }
 
-    register(data: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/register`, data).pipe(
-            catchError(this.handleError)
+    register(data: RegisterData): Observable<User> {
+        return this.http.post<User>(`${this.apiUrl}/register`, data);
+    }
+
+    updateUser(userId: number, userData: UpdateUserData): Observable<User> {
+        return this.http.patch<User>(`${this.apiUrl}/users/${userId}`, userData).pipe(
+            tap((updatedUser: User) => {
+                const currentUser = this.userSubject.value;
+                const mergedUser: User = { ...currentUser, ...updatedUser } as User;
+                this.userSubject.next(mergedUser);
+                localStorage.setItem('user', JSON.stringify(mergedUser));
+            })
         );
     }
 

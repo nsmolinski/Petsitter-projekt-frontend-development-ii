@@ -6,7 +6,7 @@
                     <div class="form-field">
                         <label for="email">Nazwa użytkownika*</label>
                         <input type="text" name="username" id="username" formControlName="username" class="form-input"
-                            autocomplete="on">
+                            autocomplete="username">
                         @if(registerForm.controls.user.controls.username.invalid &&
                         registerForm.controls.user.controls.username.touched){
                         <div class="errors">
@@ -21,8 +21,8 @@
                     </div>
                     <div class="form-field">
                         <label for="email">Email*</label>
-                        <input type="text" name="email" id="email" formControlName="email" class="form-input"
-                            autocomplete="on">
+                        <input type="email" name="email" id="email" formControlName="email" class="form-input"
+                            autocomplete="email">
                         @if(registerForm.controls.user.controls.email.invalid &&
                         registerForm.controls.user.controls.email.touched){
                         <div class="errors">
@@ -38,8 +38,8 @@
                     <div class="form-field">
                         <label for="password">Hasło*</label>
                         <div class="password-cont">
-                            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" id="password"
-                                class="form-input" (keydown.space)="$event.preventDefault()">
+                            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" id="password" name="password"
+                                class="form-input" autocomplete="new-password" (keydown.space)="$event.preventDefault()">
                             <button type="button" class="show-password-btn" (click)="togglePasswordVisibility()">
                                 <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
                             </button>
@@ -63,7 +63,7 @@
                     <div class="form-field date-field">
                         <mat-form-field>
                             <mat-label>Data urodzenia</mat-label>
-                            <input matInput [matDatepicker]="picker" formControlName="date">
+                            <input matInput id="date" name="date" [matDatepicker]="picker" formControlName="date">
                             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                             <mat-datepicker #picker></mat-datepicker>
                         </mat-form-field>
@@ -83,23 +83,23 @@
                 <div formArrayName="phones">
                     <div class="form-field">
                         <label for="phone">Numery telefonu*</label>
-                        <input id="phone" class = "fake" autocomplete="off">
+                        <input id="phone" name="phone" class = "fake" autocomplete="off">
                         @for (phone_number of registerForm.controls.phones.controls; track phone_number; let index =
                         $index) {
                         <div [formGroup]="phone_number" class="phone-input">
-                            <mat-select [value]="phone_number.controls.country" formControlName="country"
+                            <mat-select [id]="'country_' + index" [value]="phone_number.controls.country" formControlName="country"
                                 class="country-dropdown">
                                 <mat-option value="">Wybierz kraj</mat-option>
-                                @for(country of countries; track country; let index=$index){
+                                @for(country of countries; track country.code){
                                 <mat-option [value]="country.dialCode">
                                     <img [src]="'https://flagcdn.com/'+ country.code + '.svg'" width="20"
-                                        loading="lazy">
+                                        loading="lazy" alt="">
                                     {{ country.dialCode }}
                                 </mat-option>
                                 }
                             </mat-select>
-                            <input type="text" name="phone_number" [id]="'phone_number_' + index" formControlName="phone_number"
-                                class="form-input" autocomplete="on" placeholder="Numer telefonu">
+                            <input type="tel" name="phone_number" [id]="'phone_number_' + index" formControlName="phone_number"
+                                class="form-input" autocomplete="tel" placeholder="Numer telefonu">
                             <button type="del-number" (click)="deletePhoneNumber(index)" class="btn del-btn">Usuń</button>
                         </div>
                         @if(phone_number.controls.phone_number.invalid && phone_number.controls.phone_number.touched){

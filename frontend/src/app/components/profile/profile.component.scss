@@ -44,6 +44,66 @@
                     margin: 0;
                     font-size: 2rem;
                     color: #2d3436;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .username-edit {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+
+                    .username-input {
+                        font-size: 2rem;
+                        font-weight: bold;
+                        border: 2px solid #667eea;
+                        border-radius: 8px;
+                        padding: 8px 12px;
+                        outline: none;
+                        font-family: inherit;
+                    }
+                    
+                }
+
+                .btn-icon {
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    color: white;
+                    padding: 4px;
+                    display: flex;
+                    align-items: center;
+                    transition: opacity 0.2s;
+
+                    &:hover {
+                        opacity: 0.7;
+                    }
+
+                    mat-icon {
+                        font-size: 1.2rem;
+                        width: 1.2rem;
+                        height: 1.2rem;
+                    }
+
+                    &.edit-btn {
+                        color: white;
+                    }
+
+                    &.save-btn {
+                        color: rgb(0, 255, 0);
+                    }
+
+                    &.cancel-btn {
+                        color: red;
+                    }
+                    &.save-btn, &.cancel-btn {
+                        mat-icon{
+                            font-size: 2rem;
+                            width: 2rem;
+                            height: 2rem;
+                        }
+                    }
                 }
 
                 .email {
@@ -216,6 +276,88 @@
 
                         .label {
                             color: #e17055;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        .profile-header {
+            .profile-user-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 0 20px 20px;
+
+                .user-details {
+                    width: 100%;
+
+                    h1 {
+                        font-size: 1.5rem;
+                        justify-content: center;
+                        flex-wrap: wrap;
+                    }
+
+                    .username-edit {
+                        width: 100%;
+                        gap: 8px;
+                        flex-wrap: wrap;
+
+                        .username-input {
+                            font-size: 1.5rem;
+                            flex: 1;
+                            min-width: 200px;
+                            padding: 10px;
+                        }
+
+                        .btn-icon {
+                            padding: 8px;
+                            flex-shrink: 0;
+                            
+                            mat-icon {
+                                font-size: 1.5rem;
+                                width: 1.5rem;
+                                height: 1.5rem;
+                            }
+                        }
+                    }
+
+                    .btn-icon {
+                        color: #667eea;
+
+                        &.edit-btn {
+                            color: #667eea;
+                        }
+
+                        mat-icon {
+                            font-size: 1rem;
+                            width: 1rem;
+                            height: 1rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 450px) {
+    .profile-container {
+        .profile-header {
+            .profile-user-info {
+                .user-details {
+                    h1 {
+                        font-size: 1.2rem;
+                    }
+
+                    .username-edit {
+                        .username-input {
+                            font-size: 1.2rem;
+                            padding: 8px;
                         }
                     }
                 }

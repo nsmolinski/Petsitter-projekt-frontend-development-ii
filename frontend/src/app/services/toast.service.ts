@@ -1,9 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 
 export interface Toast {
-  id: number;
-  message: string;
-  type: 'success' | 'error' | 'info' | 'warning';
+  readonly id: number;
+  readonly message: string;
+  readonly type: 'success' | 'error' | 'info' | 'warning';
 }
 
 @Injectable({

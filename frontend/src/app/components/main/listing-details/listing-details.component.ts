@@ -43,7 +43,9 @@ export class ListingDetailsComponent implements OnInit {
           this.listing = data;
         },
         error: (err) => {
-          if (err.status === 404) {
+          if (!err.status || err.status === 0) {
+            this.toastService.error('Nie można połączyć się z serwerem.');
+          } else if (err.status === 404) {
             this.toastService.error('Ogłoszenie już nie istnieje.');
             this.router.navigate(['/']);
           } else {
@@ -68,11 +70,15 @@ export class ListingDetailsComponent implements OnInit {
         },
         error: (err) => {
           this.showDeleteModal = false;
-          if (err.status === 404) {
+          if (!err.status || err.status === 0) {
+            this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
+          } else if (err.status === 404) {
             this.toastService.error('To ogłoszenie zostało już usunięte.');
             this.router.navigate(['/']);
           } else if (err.status === 403) {
             this.toastService.error('Brak uprawnień do usunięcia tego ogłoszenia.');
+          } else if (err.status === 409) {
+            this.toastService.error('Nie można usunąć ogłoszenia, ponieważ jest powiązane z innymi elementami.');
           } else {
             this.toastService.error('Wystąpił błąd podczas usuwania ogłoszenia.');
           }
