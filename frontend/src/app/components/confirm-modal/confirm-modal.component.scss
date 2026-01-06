@@ -1,40 +1,40 @@
 .modal-overlay {
+    align-items: center;
+    animation: fade-in 0.3s ease-out;
+    backdrop-filter: blur(4px);
+    background: rgb(0 0 0 / 50%);
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    left: 0;
     position: fixed;
     top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     z-index: 1000;
-    animation: fadeIn 0.3s ease-out;
 }
 
 .modal-content {
+    animation: slide-up 0.3s ease-out;
     background: white;
-    padding: 2rem;
     border-radius: 20px;
-    width: 90%;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
     max-width: 400px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-    animation: slideUp 0.3s ease-out;
+    padding: 2rem;
+    width: 90%;
 }
 
 .modal-header {
-    display: flex;
     align-items: center;
+    color: #2d3436;
+    display: flex;
     gap: 1rem;
     margin-bottom: 1rem;
-    color: #2d3436;
 
     mat-icon {
-        font-size: 32px;
-        width: 32px;
-        height: 32px;
         color: #667eea;
+        font-size: 32px;
+        height: 32px;
+        width: 32px;
     }
 
     &.danger {
@@ -46,34 +46,34 @@
     }
 
     h3 {
-        margin: 0;
         font-size: 1.5rem;
         font-weight: 700;
+        margin: 0;
     }
 }
 
 .modal-body {
-    margin-bottom: 2rem;
     color: #636e72;
-    line-height: 1.6;
     font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
 }
 
 .modal-footer {
     display: flex;
-    justify-content: flex-end;
     gap: 1rem;
+    justify-content: flex-end;
 }
 
 .btn {
-    padding: 0.8rem 1.5rem;
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
     border: none;
+    border-radius: 12px;
+    cursor: pointer;
     font-family: inherit;
     font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.3s ease;
 
     &.cancel-btn {
         background: #f1f2f6;
@@ -89,21 +89,21 @@
         color: white;
 
         &:hover {
+            box-shadow: 0 5px 15px rgb(102 126 234 / 30%);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
         &.danger-btn {
             background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
 
             &:hover {
-                box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+                box-shadow: 0 5px 15px rgb(214 48 49 / 30%);
             }
         }
     }
 }
 
-@keyframes fadeIn {
+@keyframes fade-in {
     from {
         opacity: 0;
     }
@@ -113,7 +113,7 @@
     }
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
     from {
         opacity: 0;
         transform: translateY(20px);

@@ -1,79 +1,79 @@
 .profile-container {
-    max-width: 900px;
     margin: 40px auto;
+    max-width: 900px;
     padding: 0 20px;
 
     .profile-header {
         background: white;
         border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 30px rgb(0 0 0 / 5%);
         margin-bottom: 30px;
+        overflow: hidden;
 
         .banner {
-            height: 150px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 150px;
         }
 
         .profile-user-info {
-            padding: 0 40px 30px;
-            display: flex;
             align-items: flex-end;
-            margin-top: -50px;
+            display: flex;
             gap: 25px;
+            margin-top: -50px;
+            padding: 0 40px 30px;
 
             .avatar {
-                width: 120px;
-                height: 120px;
-                background: white;
-                border-radius: 30px;
-                display: flex;
                 align-items: center;
-                justify-content: center;
-                font-size: 3rem;
-                font-weight: bold;
-                color: #764ba2;
-                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                background: white;
                 border: 5px solid white;
+                border-radius: 30px;
+                box-shadow: 0 8px 16px rgb(0 0 0 / 10%);
+                color: #764ba2;
+                display: flex;
+                font-size: 3rem;
+                font-weight: 700;
+                height: 120px;
+                justify-content: center;
+                width: 120px;
             }
 
             .user-details {
                 flex: 1;
 
                 h1 {
-                    margin: 0;
-                    font-size: 2rem;
+                    align-items: center;
                     color: #2d3436;
                     display: flex;
-                    align-items: center;
+                    font-size: 2rem;
                     gap: 10px;
+                    margin: 0;
                 }
 
                 .username-edit {
-                    display: flex;
                     align-items: center;
+                    display: flex;
                     gap: 10px;
 
                     .username-input {
-                        font-size: 2rem;
-                        font-weight: bold;
                         border: 2px solid #667eea;
                         border-radius: 8px;
-                        padding: 8px 12px;
-                        outline: none;
                         font-family: inherit;
+                        font-size: 2rem;
+                        font-weight: 700;
+                        outline: none;
+                        padding: 8px 12px;
                     }
                     
                 }
 
                 .btn-icon {
+                    align-items: center;
                     background: none;
                     border: none;
-                    cursor: pointer;
                     color: white;
-                    padding: 4px;
+                    cursor: pointer;
                     display: flex;
-                    align-items: center;
+                    padding: 4px;
                     transition: opacity 0.2s;
 
                     &:hover {
@@ -82,8 +82,8 @@
 
                     mat-icon {
                         font-size: 1.2rem;
-                        width: 1.2rem;
                         height: 1.2rem;
+                        width: 1.2rem;
                     }
 
                     &.edit-btn {
@@ -91,17 +91,18 @@
                     }
 
                     &.save-btn {
-                        color: rgb(0, 255, 0);
+                        color: rgb(0 255 0);
                     }
 
                     &.cancel-btn {
                         color: red;
                     }
+
                     &.save-btn, &.cancel-btn {
                         mat-icon{
                             font-size: 2rem;
-                            width: 2rem;
                             height: 2rem;
+                            width: 2rem;
                         }
                     }
                 }
@@ -112,8 +113,8 @@
                 }
 
                 .member-since {
-                    font-size: 0.85rem;
                     color: #b2bec3;
+                    font-size: 0.85rem;
                 }
             }
         }
@@ -122,16 +123,16 @@
     .profile-content {
         .stats-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             margin-bottom: 40px;
 
             .stat-card {
                 background: white;
-                padding: 30px;
                 border-radius: 18px;
+                box-shadow: 0 4px 6px rgb(0 0 0 / 2%);
+                padding: 30px;
                 text-align: center;
-                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
                 transition: transform 0.3s ease;
 
                 &:hover {
@@ -139,19 +140,31 @@
                 }
 
                 .stat-value {
+                    color: #764ba2;
                     font-size: 2.5rem;
                     font-weight: 800;
-                    color: #764ba2;
                 }
 
                 .stat-label {
                     color: #636e72;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
                     font-size: 0.8rem;
+                    letter-spacing: 1px;
                     margin-top: 5px;
+                    text-transform: uppercase;
                 }
             }
+        }
+
+        h2 {
+            color: #2d3436;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .actions-section h2 {
+            color: #2d3436;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
         }
 
         .user-listings-section {
@@ -159,12 +172,6 @@
 
             .section-header {
                 margin-bottom: 20px;
-
-                h2 {
-                    font-size: 1.25rem;
-                    color: #2d3436;
-                    margin: 0;
-                }
             }
 
             .listings {
@@ -179,17 +186,17 @@
                 }
 
                 li {
-                    padding: 1.2rem 1.5rem;
-                    margin-bottom: 1rem;
+                    align-items: center;
+                    background-color: #fff;
                     border: none;
                     border-radius: 15px;
-                    background-color: #fff;
+                    box-shadow: 0 4px 15px rgb(0 0 0 / 5%);
                     display: flex;
-                    justify-content: space-between;
-                    align-items: center;
                     flex-wrap: wrap;
                     gap: 1rem;
-                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
+                    padding: 1.2rem 1.5rem;
                     transition: transform 0.2s ease;
 
                     &:hover {
@@ -200,29 +207,29 @@
         }
 
         .btn {
-            padding: 0.875rem 1.5rem;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
             border: none;
             border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
             font-size: 1rem;
             font-weight: 600;
-            cursor: pointer;
+            padding: 0.875rem 1.5rem;
             transition: all 0.3s ease;
         }
 
         .profile-loading {
-            text-align: center;
-            padding: 60px;
             color: #636e72;
+            padding: 60px;
+            text-align: center;
 
             .spinner {
-                font-size: 40px;
-                width: 40px;
-                height: 40px;
                 animation: spin 2s linear infinite;
-                margin-bottom: 15px;
                 color: #764ba2;
+                font-size: 40px;
+                height: 40px;
+                margin-bottom: 15px;
+                width: 40px;
             }
         }
 
@@ -232,43 +239,43 @@
             }
         }
 
-        .actions-section {
-            h2 {
-                font-size: 1.2rem;
-                color: #2d3436;
-                margin-bottom: 20px;
-            }
+        .user-listings-section .section-header h2 {
+            color: #2d3436;
+            font-size: 1.25rem;
+            margin: 0;
+        }
 
+        .actions-section {
             .actions-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
                 gap: 15px;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 
                 .action-card {
+                    align-items: center;
                     background: white;
                     border: none;
-                    padding: 20px;
                     border-radius: 15px;
+                    box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+                    cursor: pointer;
                     display: flex;
                     flex-direction: column;
-                    align-items: center;
                     gap: 10px;
-                    cursor: pointer;
+                    padding: 20px;
                     transition: all 0.2s ease;
-                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 
                     .icon {
                         font-size: 1.5rem;
                     }
 
                     .label {
-                        font-weight: 500;
                         color: #444;
+                        font-weight: 500;
                     }
 
                     &:hover {
                         background: #f8f9fa;
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                        box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
                     }
 
                     &.logout-card:hover {
@@ -284,46 +291,22 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
     .profile-container {
         .profile-header {
             .profile-user-info {
-                flex-direction: column;
                 align-items: center;
-                text-align: center;
+                flex-direction: column;
                 padding: 0 20px 20px;
+                text-align: center;
 
                 .user-details {
                     width: 100%;
 
                     h1 {
+                        flex-wrap: wrap;
                         font-size: 1.5rem;
                         justify-content: center;
-                        flex-wrap: wrap;
-                    }
-
-                    .username-edit {
-                        width: 100%;
-                        gap: 8px;
-                        flex-wrap: wrap;
-
-                        .username-input {
-                            font-size: 1.5rem;
-                            flex: 1;
-                            min-width: 200px;
-                            padding: 10px;
-                        }
-
-                        .btn-icon {
-                            padding: 8px;
-                            flex-shrink: 0;
-                            
-                            mat-icon {
-                                font-size: 1.5rem;
-                                width: 1.5rem;
-                                height: 1.5rem;
-                            }
-                        }
                     }
 
                     .btn-icon {
@@ -335,8 +318,32 @@
 
                         mat-icon {
                             font-size: 1rem;
-                            width: 1rem;
                             height: 1rem;
+                            width: 1rem;
+                        }
+                    }
+
+                    .username-edit {
+                        flex-wrap: wrap;
+                        gap: 8px;
+                        width: 100%;
+
+                        .username-input {
+                            flex: 1;
+                            font-size: 1.5rem;
+                            min-width: 200px;
+                            padding: 10px;
+                        }
+
+                        .btn-icon {
+                            flex-shrink: 0;
+                            padding: 8px;
+                            
+                            mat-icon {
+                                font-size: 1.5rem;
+                                height: 1.5rem;
+                                width: 1.5rem;
+                            }
                         }
                     }
                 }
@@ -345,7 +352,7 @@
     }
 }
 
-@media (max-width: 450px) {
+@media (width <= 450px) {
     .profile-container {
         .profile-header {
             .profile-user-info {

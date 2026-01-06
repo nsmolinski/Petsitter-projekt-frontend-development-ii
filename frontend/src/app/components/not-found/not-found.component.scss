@@ -1,106 +1,104 @@
 .not-found-container {
-    min-height: calc(100vh - 80px);
-    display: flex;
     align-items: center;
-    justify-content: center;
-    padding: clamp(1rem, 5vw, 2rem);
-    background: radial-gradient(circle at top right, rgba(168, 213, 186, 0.2), transparent),
-        radial-gradient(circle at bottom left, rgba(127, 191, 163, 0.1), transparent);
+    background: radial-gradient(circle at top right, rgb(168 213 186 / 20%), transparent),
+        radial-gradient(circle at bottom left, rgb(127 191 163 / 10%), transparent);
     box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: clamp(1rem, 5vw, 2rem);
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.8);
+    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgb(255 255 255 / 80%);
+    border: 1px solid rgb(255 255 255 / 40%);
     border-radius: clamp(24px, 5vw, 32px);
+    box-shadow: 0 20px 40px rgb(44 62 80 / 10%);
+    max-width: 550px;
     padding: clamp(2rem, 8vw, 4rem) clamp(1.5rem, 5vw, 2rem);
     text-align: center;
-    max-width: 550px;
     width: 100%;
-    box-shadow: 0 20px 40px rgba(44, 62, 80, 0.1);
-    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .error-code {
+    background: linear-gradient(135deg, #7FBFA3, #A8D5BA);
+    background-clip: text;
     font-size: clamp(5rem, 15vw, 8rem);
     font-weight: 800;
     line-height: 1;
-    background: linear-gradient(135deg, #7FBFA3, #A8D5BA);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
     margin-bottom: 0.5rem;
+    -webkit-text-fill-color: transparent;
 }
 
 .lost-icon {
-    font-size: clamp(3rem, 10vw, 5rem);
-    width: clamp(3rem, 10vw, 5rem);
-    height: clamp(3rem, 10vw, 5rem);
     color: #7FBFA3;
+    font-size: clamp(3rem, 10vw, 5rem);
+    height: clamp(3rem, 10vw, 5rem);
     margin-bottom: 1.5rem;
     opacity: 0.9;
+    width: clamp(3rem, 10vw, 5rem);
 }
 
 h1 {
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
     color: #2c3e50;
-    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
     font-weight: 700;
     line-height: 1.2;
+    margin-bottom: 1rem;
 }
 
 p {
     color: #64748b;
-    margin-bottom: clamp(2rem, 6vw, 3rem);
-    line-height: 1.6;
     font-size: clamp(1rem, 3vw, 1.1rem);
+    line-height: 1.6;
+    margin-bottom: clamp(2rem, 6vw, 3rem);
 }
 
 .home-btn {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
     background: linear-gradient(135deg, #A8D5BA, #7FBFA3);
-    color: #2c3e50;
-    padding: clamp(0.875rem, 3vw, 1.25rem) clamp(1.5rem, 5vw, 2.5rem);
-    border-radius: 16px;
     border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgb(127 191 163 / 20%);
+    color: #2c3e50;
+    cursor: pointer;
+    display: inline-flex;
     font-size: clamp(1rem, 2.5vw, 1.1rem);
     font-weight: 700;
-    cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    gap: 0.75rem;
+    justify-content: center;
+    padding: clamp(0.875rem, 3vw, 1.25rem) clamp(1.5rem, 5vw, 2.5rem);
     text-decoration: none;
-    box-shadow: 0 10px 20px rgba(127, 191, 163, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     width: auto;
 
     &:hover {
-        transform: translateY(-4px) scale(1.02);
-        box-shadow: 0 15px 30px rgba(127, 191, 163, 0.3);
+        box-shadow: 0 15px 30px rgb(127 191 163 / 30%);
         filter: brightness(1.05);
+        transform: translateY(-4px) scale(1.02);
     }
 
     mat-icon {
         font-size: 1.4rem;
-        width: 1.4rem;
         height: 1.4rem;
+        width: 1.4rem;
     }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
     .glass-card {
         border-radius: 24px;
     }
 
     .home-btn {
-        width: 100%;
         box-sizing: border-box;
+        width: 100%;
     }
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
     from {
         opacity: 0;
         transform: translateY(20px);

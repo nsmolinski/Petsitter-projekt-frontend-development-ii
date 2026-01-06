@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "lintstyle": "stylelint 'src/**/*.scss' --custom-syntax postcss-scss"
+    "lintstyle": "stylelint \"src/**/*.scss\" --custom-syntax postcss-scss"
   },
   "prettier": {
     "printWidth": 100,
@@ -49,6 +49,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "postcss-scss": "^4.0.9",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^39.0.1",
     "stylelint-config-standard-scss": "^16.0.0",

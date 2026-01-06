@@ -1,30 +1,48 @@
 @use '../../../../public/variables' as *;
 
 header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  align-items: center;
+  background: $header-bg-color;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(10px, 1vw, 15px);
   font-size: clamp(1rem, 2vw, 1.5rem);
   font-weight: 600;
-  background: $header-bg-color;
+  justify-content: space-between;
+  left: 0;
   min-height: clamp(70px, 8vh, 90px);
+  padding: clamp(10px, 1vw, 15px);
+  position: fixed;
+  top: 0;
+  width: 100%;
   z-index: 1000;
 }
 
-header a {
-  text-decoration: none;
+a {
   color: $header-color;
-  white-space: nowrap;
+  text-decoration: none;
   transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
 
+.logo a {
+  align-items: center;
+  display: flex;
+  gap: clamp(8px, 2vw, 20px);
+}
+
+header a {
   &:hover {
     opacity: 0.8;
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+
+  svg {
+    flex-shrink: 0;
+    height: clamp(20px, 4vw, 24px);
+    width: clamp(20px, 4vw, 24px);
   }
 }
 
@@ -33,27 +51,11 @@ button {
   font-weight: 600;
 }
 
-.logo {
-  flex-shrink: 0;
-
-  a {
-    display: flex;
-    align-items: center;
-    gap: clamp(8px, 2vw, 20px);
-  }
-
-  svg {
-    width: clamp(20px, 4vw, 24px);
-    height: clamp(20px, 4vw, 24px);
-    flex-shrink: 0;
-  }
-}
-
 nav {
-  display: flex;
   align-items: center;
-  gap: clamp(8px, 3vw, 30px);
+  display: flex;
   flex-wrap: wrap;
+  gap: clamp(8px, 3vw, 30px);
   max-height: 100%;
 }
 
@@ -61,10 +63,10 @@ nav {
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   header {
-    padding: 10px;
     font-size: clamp(0.9rem, 3vw, 1.2rem);
+    padding: 10px;
   }
 
   nav {
@@ -81,33 +83,38 @@ nav {
   }
 }
 
-@media (max-width: 450px) {
+@media (width <= 450px) {
   header {
     flex-direction: column;
     justify-content: center;
   }
 
-  .logo {
-    width: 100%;
-    display: none;
-    justify-content: center;
-
-    a {
-      justify-content: center;
-      font-size: 1.5rem;
-      padding: 0.2rem;
-    }
+  a {
+    font-size: 1rem;
+    padding: 2px 4px;
   }
 
   nav {
-    width: 100%;
-    justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+
+    a {
+      font-size: 1rem;
+      padding: 2px 4px;
+    }
   }
 
-  nav a {
-    padding: 2px 4px;
-    font-size: 1rem;
+  .logo {
+    display: none;
+    justify-content: center;
+    width: 100%;
+
+    a {
+      font-size: 1.5rem;
+      justify-content: center;
+      padding: 0.2rem;
+    }
   }
 }

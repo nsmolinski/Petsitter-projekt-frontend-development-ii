@@ -39,11 +39,11 @@
                     </div>
                     }
                     @if (listing.user?.phones && (listing.user?.phones?.length ?? 0) > 0) {
-                    @for (phone of listing.user?.phones; track phone.phone_number) {
+                    @for (phone of listing.user?.phones; track phone.phoneNumber) {
                     <div class="contact-item">
                         <span class="sub-label">Telefon:</span>
                         <span class="value">
-                            {{ phone.country }} {{ phone.phone_number }}
+                            {{ phone.country }} {{ phone.phoneNumber }}
                         </span>
                     </div>
                     }
