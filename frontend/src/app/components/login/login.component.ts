@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { FormGroup, ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
@@ -15,19 +15,17 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-  showPassword: boolean = false;
+  public showPassword: boolean = false;
 
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastService: ToastService
-  ) { }
-
-  loginForm = new FormGroup<LoginForm>({
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private toastService = inject(ToastService);
+  
+  public loginForm = new FormGroup<LoginForm>({
     email: new FormControl<string | null>('', [Validators.required, Validators.email]),
     password: new FormControl<string | null>('', [Validators.required, Validators.minLength(8), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/)])
   });
-  submit() {
+  public submit(): void {
     if (this.loginForm.valid) {
       const formValue = this.loginForm.getRawValue();
       this.authService.login({
@@ -37,7 +35,7 @@ export class LoginComponent {
         next: (response) => {
           localStorage.setItem('accessToken', response.accessToken);
           this.toastService.success('Zalogowano pomyślnie!');
-          this.router.navigate(['/']);
+          void this.router.navigate(['/']);
         },
         error: (err: HttpErrorResponse) => {
           if (!err.status || err.status === 0) {
@@ -60,7 +58,7 @@ export class LoginComponent {
       this.loginForm.markAllAsTouched();
     }
   }
-  togglePasswordVisibility() {
+  public togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 }

@@ -4,7 +4,7 @@ export interface Country {
   readonly dialCode: string;
 }
 
-export const Countries: readonly Country[] = [
+export const COUNTRIES: readonly Country[] = [
   { code: 'pl', name: 'Poland', dialCode: '+48' },
   { code: 'cz', name: 'Czech Republic', dialCode: '+420' },
   { code: 'us', name: 'United States', dialCode: '+1' },

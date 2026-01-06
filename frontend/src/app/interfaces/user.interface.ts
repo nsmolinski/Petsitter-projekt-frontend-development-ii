@@ -1,6 +1,6 @@
 export interface Phone {
     readonly country: string;
-    readonly phone_number: string;
+    readonly phoneNumber: string;
 }
 
 export interface User {

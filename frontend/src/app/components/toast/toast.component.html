@@ -1,6 +1,6 @@
 <div class="toast-container">
     @for (toast of toastService.toasts(); track toast.id) {
-    <div class="toast" [class]="toast.type" (click)="toastService.remove(toast.id)">
+    <div class="toast" [class]="toast.type" (click)="toastService.remove(toast.id)" (keydown.enter)="toastService.remove(toast.id)" tabindex="0">
         <mat-icon class="toast-icon">{{ getIcon(toast.type) }}</mat-icon>
         <span class="toast-message">{{ toast.message }}</span>
         <button class="close-btn">

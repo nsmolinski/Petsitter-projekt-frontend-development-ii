@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, Validators, NonNullableFormBuilder } from '@angular/forms';
 import { ListingsService } from '../../../services/listings.service';
@@ -7,6 +7,7 @@ import { ListingForm, GeneralInfoForm, DetailsForm } from './listing-form-interf
 import { MatIconModule } from '@angular/material/icon';
 import { Listing } from '../../../interfaces/listing.interface';
 import { ToastService } from '../../../services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-listing-form',
@@ -16,22 +17,22 @@ import { ToastService } from '../../../services/toast.service';
   styleUrl: './listing-form.component.scss',
 })
 export class ListingFormComponent implements OnInit {
-  isEditMode = false;
-  listingId: number | null = null;
-  isLoading = false;
-  fromProfile = false;
-  backUrl = '/';
+  public isEditMode = false;
+  public listingId: number | null = null;
+  public isLoading = false;
+  public fromProfile = false;
+  public backUrl = '/';
 
-  listingForm: FormGroup<ListingForm>;
+  private fb = inject(NonNullableFormBuilder);
+  private listingsService = inject(ListingsService);
+  private authService = inject(AuthService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private toastService = inject(ToastService);
 
-  constructor(
-    private fb: NonNullableFormBuilder,
-    private listingsService: ListingsService,
-    private authService: AuthService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private toastService: ToastService
-  ) {
+  public listingForm: FormGroup<ListingForm>;
+
+  public constructor() {
     this.listingForm = this.fb.group<ListingForm>({
       general: this.fb.group<GeneralInfoForm>({
         description: this.fb.control('', [Validators.required, Validators.minLength(5)]),
@@ -44,8 +45,8 @@ export class ListingFormComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    if (history.state?.from === 'profile') {
+  public ngOnInit(): void {
+    if ((history.state as { from?: string }).from === 'profile') {
       this.fromProfile = true;
       this.backUrl = '/profile';
     }
@@ -59,12 +60,12 @@ export class ListingFormComponent implements OnInit {
     }
   }
 
-  loadListing(id: number): void {
+  public loadListing(id: number): void {
     this.isLoading = true;
     this.listingsService.getListingById(id).subscribe({
       next: (listing) => {
         if (listing.userId !== this.authService.user?.id) {
-          this.router.navigate(['/']);
+          void this.router.navigate(['/']);
           
 return;
         }
@@ -81,7 +82,7 @@ return;
         });
         this.isLoading = false;
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.isLoading = false;
         if (!err.status || err.status === 0) {
           this.toastService.error('Nie można połączyć się z serwerem.');
@@ -90,12 +91,12 @@ return;
         } else {
           this.toastService.error('Wystąpił błąd podczas ładowania ogłoszenia.');
         }
-        this.router.navigate(['/']);
+        void this.router.navigate(['/']);
       },
     });
   }
 
-  submit(): void {
+  public submit(): void {
     if (this.listingForm.invalid) {
       this.listingForm.markAllAsTouched();
       
@@ -116,16 +117,16 @@ return;
       this.listingsService.updateListing(this.listingId, payload).subscribe({
         next: () => {
           this.toastService.success('Ogłoszenie zostało zaktualizowane!');
-          this.router.navigate(['/listing-details', this.listingId], {
+          void this.router.navigate(['/listing-details', this.listingId], {
             state: { from: this.fromProfile ? 'profile' : 'main' }
           });
         },
-        error: (err) => {
+        error: (err: HttpErrorResponse) => {
           if (!err.status || err.status === 0) {
             this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
           } else if (err.status === 404) {
             this.toastService.error('Ogłoszenie już nie istnieje.');
-            this.router.navigate(['/']);
+            void this.router.navigate(['/']);
           } else if (err.status === 403) {
             this.toastService.error('Brak uprawnień do edycji tego ogłoszenia.');
           } else {
@@ -137,11 +138,11 @@ return;
       this.listingsService.addListing(payload).subscribe({
         next: (newListing) => {
           this.toastService.success('Ogłoszenie zostało dodane!');
-          this.router.navigate(['/listing-details', newListing.id], {
+          void this.router.navigate(['/listing-details', newListing.id], {
             state: { from: this.fromProfile ? 'profile' : 'main' }
           });
         },
-        error: (err) => {
+        error: (err: HttpErrorResponse) => {
           if (!err.status || err.status === 0) {
             this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
           } else {

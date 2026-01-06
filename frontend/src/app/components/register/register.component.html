@@ -102,12 +102,12 @@
                                 class="form-input" autocomplete="tel" placeholder="Numer telefonu">
                             <button type="del-number" (click)="deletePhoneNumber(index)" class="btn del-btn">Usuń</button>
                         </div>
-                        @if(phone_number.controls.phone_number.invalid && phone_number.controls.phone_number.touched){
+                        @if(phone_number.controls.phoneNumber.invalid && phone_number.controls.phoneNumber.touched){
                         <div class="errors phone">
-                            @if(phone_number.controls.phone_number.errors?.['required']){
+                            @if(phone_number.controls.phoneNumber.errors?.['required']){
                                 Numer telefonu jest wymagany
                             }
-                            @else if(phone_number.controls.phone_number.errors?.['pattern']){
+                            @else if(phone_number.controls.phoneNumber.errors?.['pattern']){
                                 Numer telefonu niepoprawny
                             }
                         </div>

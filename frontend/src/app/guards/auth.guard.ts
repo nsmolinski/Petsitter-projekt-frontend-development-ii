@@ -3,7 +3,7 @@ import { Router, CanActivateFn } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { map, take } from 'rxjs/operators';
 
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = (_route, _state) => {
     const authService = inject(AuthService);
     const router = inject(Router);
 
@@ -12,11 +12,11 @@ export const authGuard: CanActivateFn = (route, state) => {
         map((isLoggedIn) => {
             if (isLoggedIn) {
                 return true;
-            } 
-                router.navigate(['/login']);
-                
-return false;
-            
+            }
+            void router.navigate(['/login']);
+
+            return false;
+
         })
     );
 };

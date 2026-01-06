@@ -10,10 +10,10 @@ export interface Toast {
   providedIn: 'root'
 })
 export class ToastService {
-  toasts = signal<Toast[]>([]);
+  public toasts = signal<Toast[]>([]);
   private nextId = 1;
 
-  show(message: string, type: 'success' | 'error' | 'info' | 'warning' = 'info'): void {
+  public show(message: string, type: 'success' | 'error' | 'info' | 'warning' = 'info'): void {
     const id = this.nextId++;
     this.toasts.update((toasts) => [...toasts, { id, message, type }]);
 
@@ -22,19 +22,19 @@ export class ToastService {
     }, 5000);
   }
 
-  success(message: string): void {
+  public success(message: string): void {
     this.show(message, 'success');
   }
 
-  error(message: string): void {
+  public error(message: string): void {
     this.show(message, 'error');
   }
 
-  warning(message: string): void {
+  public warning(message: string): void {
     this.show(message, 'warning');
   }
 
-  remove(id: number): void {
+  public remove(id: number): void {
     this.toasts.update((toasts) => toasts.filter((t) => t.id !== id));
   }
 }

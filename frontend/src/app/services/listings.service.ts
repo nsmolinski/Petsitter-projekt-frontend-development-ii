@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Listing } from '../interfaces/listing.interface';
@@ -9,25 +9,25 @@ import { Listing } from '../interfaces/listing.interface';
 export class ListingsService {
     private apiUrl = 'http://localhost:3000';
 
-    constructor(private http: HttpClient) { }
+    private http = inject(HttpClient);
 
-    getListings(): Observable<Listing[]> {
+    public getListings(): Observable<Listing[]> {
         return this.http.get<Listing[]>(`${this.apiUrl}/listings?_expand=user`);
     }
 
-    getListingById(id: number): Observable<Listing> {
+    public getListingById(id: number): Observable<Listing> {
         return this.http.get<Listing>(`${this.apiUrl}/listings/${id}?_expand=user`);
     }
 
-    addListing(listing: Partial<Listing>): Observable<Listing> {
+    public addListing(listing: Partial<Listing>): Observable<Listing> {
         return this.http.post<Listing>(`${this.apiUrl}/listings`, listing);
     }
 
-    updateListing(id: number, listing: Partial<Listing>): Observable<Listing> {
+    public updateListing(id: number, listing: Partial<Listing>): Observable<Listing> {
         return this.http.put<Listing>(`${this.apiUrl}/listings/${id}`, listing);
     }
 
-    deleteListing(id: number): Observable<void> {
+    public deleteListing(id: number): Observable<void> {
         return this.http.delete<void>(`${this.apiUrl}/listings/${id}`);
     }
 }

@@ -7,7 +7,7 @@ export function dateValidator(): ValidatorFn {
     }
 
     const today = new Date();
-    const enteredDate = new Date(control.value);
+    const enteredDate = new Date(control.value as string);
 
     if (enteredDate > today) {
       return { date: true };

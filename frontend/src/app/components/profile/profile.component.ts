@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ListingsService } from '../../services/listings.service';
 import { Router, RouterLink } from '@angular/router';
@@ -17,19 +17,17 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './profile.component.scss',
 })
 export class ProfileComponent implements OnInit {
-  userListings: Listing[] = [];
-  isLoading = true;
-  isEditingUsername = false;
-  editedUsername = '';
+  public userListings: Listing[] = [];
+  public isLoading = true;
+  public isEditingUsername = false;
+  public editedUsername = '';
+  public authService = inject(AuthService);
+  private listingsService = inject(ListingsService);
+  private router = inject(Router);
+  private toastService = inject(ToastService);
 
-  constructor(
-    public authService: AuthService,
-    private listingsService: ListingsService,
-    private router: Router,
-    private toastService: ToastService
-  ) { }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     const currentUser = this.authService.user;
     if (currentUser) {
       this.listingsService.getListings().subscribe({
@@ -51,23 +49,23 @@ export class ProfileComponent implements OnInit {
     }
   }
 
-  startEditUsername(): void {
+  public startEditUsername(): void {
     this.editedUsername = this.authService.user?.username || '';
     this.isEditingUsername = true;
   }
 
-  cancelEditUsername(): void {
+  public cancelEditUsername(): void {
     this.isEditingUsername = false;
   }
 
-  saveUsername(): void {
+  public saveUsername(): void {
     const user = this.authService.user;
     if (!user || !this.editedUsername.trim()) {
       return;
     }
 
     this.authService.updateUser(user.id, { username: this.editedUsername.trim() }).subscribe({
-      next: (updatedUser) => {
+      next: (_updatedUser) => {
         this.toastService.success('Nazwa użytkownika została zaktualizowana!');
         this.isEditingUsername = false;
       },
@@ -86,8 +84,8 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  logout(): void {
+  public logout(): void {
     this.authService.logout();
-    this.router.navigate(['/']);
+    void this.router.navigate(['/']);
   }
 }

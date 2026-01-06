@@ -7,7 +7,7 @@ export interface UserForm {
 }
 export interface PhonesForm{
     readonly country: FormControl<string|null>;
-    readonly phone_number: FormControl<string | null>;
+    readonly phoneNumber: FormControl<string | null>;
 }
 export interface RegisterForm{
     readonly user: FormGroup<UserForm>;

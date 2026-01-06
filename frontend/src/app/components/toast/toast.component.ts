@@ -10,9 +10,9 @@ import { ToastService } from '../../services/toast.service';
   styleUrl: './toast.component.scss',
 })
 export class ToastComponent {
-  toastService = inject(ToastService);
+  public toastService = inject(ToastService);
 
-  getIcon(type: string): string {
+  public getIcon(type: string): string {
     switch (type) {
       case 'success': return 'check_circle';
       case 'error': return 'error';
@@ -20,4 +20,5 @@ export class ToastComponent {
       default: return 'info';
     }
   }
+  
 }

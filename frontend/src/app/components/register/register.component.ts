@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { PhonesForm, RegisterForm, UserForm } from './register-form-interface';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators, FormArray } from '@angular/forms';
-import { Countries } from './countries';
+import { COUNTRIES } from './countries';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule, MatOptionModule } from '@angular/material/core';
@@ -27,15 +27,13 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './register.component.scss',
 })
 export class RegisterComponent {
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastService: ToastService
-  ) { }
+  private authService: AuthService = inject(AuthService);
+  private router: Router = inject(Router);
+  private toastService: ToastService = inject(ToastService);
 
-  countries = Countries;
-  showPassword: boolean = false;
-  registerForm = new FormGroup<RegisterForm>({
+  public countries = COUNTRIES;
+  public showPassword: boolean = false;
+  public registerForm = new FormGroup<RegisterForm>({
     user: new FormGroup<UserForm>({
       username: new FormControl<string | null>('', [Validators.required, Validators.minLength(4),]),
       email: new FormControl<string | null>('', [Validators.required, Validators.email]),
@@ -45,20 +43,16 @@ export class RegisterComponent {
     phones: new FormArray<FormGroup<PhonesForm>>([
       new FormGroup({
         country: new FormControl<string | null>('+48', Validators.required),
-        phone_number: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
+        phoneNumber: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
       })
     ], Validators.required)
   });
-  submit() {
+  public submit() : void{
     if (this.registerForm.valid) {
       //spłaszczenie tablicy
       const formValue = this.registerForm.getRawValue();
       const userData = formValue.user;
       const phonesData = formValue.phones;
-      
-      if (!userData || !phonesData) {
-        return;
-      }
 
       const payload = {
         username: userData.username ?? '',
@@ -67,14 +61,14 @@ export class RegisterComponent {
         date: userData.date ? userData.date.toISOString() : new Date().toISOString(),
         phones: phonesData.map((phone) => ({
           country: phone.country ?? '',
-          phone_number: phone.phone_number ?? ''
+          phoneNumber: phone.phoneNumber ?? ''
         }))
       };
 
       this.authService.register(payload).subscribe({
-        next: (res) => {
+        next: (_res) => {
           this.toastService.success('Konto zostało utworzone! Możesz się zalogować.');
-          this.router.navigate(['/login']);
+          void this.router.navigate(['/login']);
         },
         error: (err: HttpErrorResponse) => {
           if (!err.status || err.status === 0) {
@@ -93,19 +87,19 @@ export class RegisterComponent {
       this.registerForm.markAllAsTouched();
     }
   }
-  togglePasswordVisibility() {
+  public togglePasswordVisibility() : void {
     this.showPassword = !this.showPassword;
   }
-  addNewPhoneNumber() {
+  public addNewPhoneNumber() : void {
     this.registerForm.controls.phones.setErrors(null);
     this.registerForm.controls.phones.push(
       new FormGroup({
         country: new FormControl<string | null>('+48', Validators.required),
-        phone_number: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
+        phoneNumber: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{8,15}$/)]),
       })
     );
   }
-  deletePhoneNumber(index: number) {
+  public deletePhoneNumber(index: number) : void{
     this.registerForm.controls.phones.removeAt(index);
   }
 

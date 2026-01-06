@@ -17,7 +17,7 @@ export interface RegisterData {
     readonly date: string;
     readonly phones: readonly {
         readonly country: string;
-        readonly phone_number: string;
+        readonly phoneNumber: string;
     }[];
 }
 
@@ -27,7 +27,7 @@ export interface UpdateUserData {
     readonly date?: string;
     readonly phones?: readonly {
         readonly country: string;
-        readonly phone_number: string;
+        readonly phoneNumber: string;
     }[];
 }
 

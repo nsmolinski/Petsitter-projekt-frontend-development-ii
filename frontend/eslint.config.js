@@ -170,6 +170,12 @@ module.exports = defineConfig([
           variableDeclarationIgnoreFunction: true,
         },
       ],
+      "@typescript-eslint/unbound-method": [
+          "error",
+          {
+              "ignoreStatic": true
+          }
+      ],
     },
   },
   {

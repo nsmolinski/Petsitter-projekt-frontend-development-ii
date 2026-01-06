@@ -17,7 +17,7 @@
         <a routerLink="/">Ogłoszenia</a>
         @if (authService.isLoggedIn$ | async) {
         <a routerLink="/profile">Profil</a>
-        <a (click)="logout()" class="logout">Wyloguj się</a>
+        <a (click)="logout()" class="logout" role="button" tabindex="0">Wyloguj się</a>
         } @else {
         <a routerLink="/login">Zaloguj się</a>
         <a routerLink="/register">Rejestracja</a>

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ListingsService } from '../../services/listings.service';
 import { Listing } from '../../interfaces/listing.interface';
@@ -17,24 +17,24 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class MainComponent implements OnInit {
   private listings = signal<Listing[]>([]);
-  isLoading = signal<boolean>(true);
+  public isLoading = signal<boolean>(true);
   //sortowanie i filtrowanie
-  sortCriteria = signal<string>('date');
-  sortOrder = signal<'asc' | 'desc'>('desc');
-  searchTerm = signal<string>('');
-  typeFilter = signal<string>('all');
-  hideExpensive = signal<boolean>(false);
+  public sortCriteria = signal<string>('date');
+  public sortOrder = signal<'asc' | 'desc'>('desc');
+  public searchTerm = signal<string>('');
+  public typeFilter = signal<string>('all');
+  public hideExpensive = signal<boolean>(false);
   //paginacja
-  currentPage = signal<number>(1);
-  pageSize = signal<number>(2);
+  public currentPage = signal<number>(1);
+  public pageSize = signal<number>(2);
 
-  filteredAndSortedListings = computed(() => {
+  public filteredAndSortedListings = computed(() => {
     let list = [...this.listings()];
 
     if (this.searchTerm()) {
       list = list.filter((l) =>
         l.description.toLowerCase().includes(this.searchTerm().toLowerCase()) ||
-        (l.user?.username?.toLowerCase().includes(this.searchTerm().toLowerCase()) ?? false)
+        (l.user?.username.toLowerCase().includes(this.searchTerm().toLowerCase()) ?? false)
       );
     }
     if (this.typeFilter() !== 'all') {
@@ -67,22 +67,19 @@ return order === 'asc' ? comparison : -comparison;
     return list;
   });
 
-  paginatedListings = computed(() => {
+  public paginatedListings = computed(() => {
     const list = this.filteredAndSortedListings();
     const startIndex = (this.currentPage() - 1) * this.pageSize();
     
 return list.slice(startIndex, startIndex + this.pageSize());
   });
 
-  totalPages = computed(() => Math.ceil(this.filteredAndSortedListings().length / this.pageSize()));
+  public totalPages = computed(() => Math.ceil(this.filteredAndSortedListings().length / this.pageSize()));
+  public authService = inject(AuthService);
+  private listingsService = inject(ListingsService);
+  private toastService = inject(ToastService);
 
-  constructor(
-    public authService: AuthService,
-    private listingsService: ListingsService,
-    private toastService: ToastService
-  ) { }
-
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.listingsService.getListings().subscribe({
       next: (data) => {
         this.listings.set(data);
@@ -101,48 +98,48 @@ return list.slice(startIndex, startIndex + this.pageSize());
     });
   }
 
-  onSearchChange(event: Event): void {
+  public onSearchChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.searchTerm.set(input.value);
     this.currentPage.set(1);
   }
 
-  onTypeFilterChange(event: Event): void {
+  public onTypeFilterChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.typeFilter.set(select.value);
     this.currentPage.set(1);
   }
 
-  onHideExpensiveChange(event: Event): void {
+  public onHideExpensiveChange(event: Event): void {
     const checkbox = event.target as HTMLInputElement;
     this.hideExpensive.set(checkbox.checked);
     this.currentPage.set(1);
   }
 
-  onPageSizeChange(event: Event): void {
+  public onPageSizeChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.pageSize.set(Number(select.value));
     this.currentPage.set(1);
   }
 
-  nextPage(): void {
+  public nextPage(): void {
     if (this.currentPage() < this.totalPages()) {
       this.currentPage.update((p) => p + 1);
     }
   }
 
-  prevPage(): void {
+  public prevPage(): void {
     if (this.currentPage() > 1) {
       this.currentPage.update((p) => p - 1);
     }
   }
 
-  onSortChange(event: Event): void {
+  public onSortChange(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
     this.sortCriteria.set(selectElement.value);
   }
 
-  toggleSortOrder(): void {
+  public toggleSortOrder(): void {
     this.sortOrder.update((order) => order === 'asc' ? 'desc' : 'asc');
   }
 }

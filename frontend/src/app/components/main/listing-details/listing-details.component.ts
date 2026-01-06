@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ListingsService } from '../../../services/listings.service';
 import { AuthService } from '../../../services/auth.service';
 import { Listing } from '../../../interfaces/listing.interface';
-import { RouterLink } from '@angular/router';
 import { DatePipe, CurrencyPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ConfirmModalComponent } from '../../confirm-modal/confirm-modal.component';
 import { ToastService } from '../../../services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-listing-details',
@@ -17,21 +17,19 @@ import { ToastService } from '../../../services/toast.service';
   styleUrl: './listing-details.component.scss',
 })
 export class ListingDetailsComponent implements OnInit {
-  listing: Listing | null = null;
-  returnUrl = '/';
-  returnLabel = 'Wróć do listy';
-  showDeleteModal = false;
+  public listing: Listing | null = null;
+  public returnUrl = '/';
+  public returnLabel = 'Wróć do listy';
+  public showDeleteModal = false;
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private listingsService: ListingsService,
-    public authService: AuthService,
-    private toastService: ToastService
-  ) { }
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private listingsService = inject(ListingsService);
+  public authService = inject(AuthService);
+  private toastService = inject(ToastService);
 
-  ngOnInit(): void {
-    if (history.state?.from === 'profile') {
+  public ngOnInit(): void {
+    if ((history.state as { from?: string }).from === 'profile') {
       this.returnUrl = '/profile';
       this.returnLabel = 'Wróć do profilu';
     }
@@ -42,12 +40,12 @@ export class ListingDetailsComponent implements OnInit {
         next: (data) => {
           this.listing = data;
         },
-        error: (err) => {
+        error: (err: HttpErrorResponse) => {
           if (!err.status || err.status === 0) {
             this.toastService.error('Nie można połączyć się z serwerem.');
           } else if (err.status === 404) {
             this.toastService.error('Ogłoszenie już nie istnieje.');
-            this.router.navigate(['/']);
+            void this.router.navigate(['/']);
           } else {
             this.toastService.error('Wystąpił błąd podczas pobierania ogłoszenia.');
           }
@@ -56,25 +54,25 @@ export class ListingDetailsComponent implements OnInit {
     }
   }
 
-  deleteListing(): void {
+  public deleteListing(): void {
     this.showDeleteModal = true;
   }
 
-  confirmDelete(): void {
+  public confirmDelete(): void {
     if (this.listing) {
       this.listingsService.deleteListing(this.listing.id).subscribe({
         next: () => {
           this.toastService.success('Ogłoszenie zostało usunięte.');
           this.showDeleteModal = false;
-          this.router.navigate(['/']);
+          void this.router.navigate(['/']);
         },
-        error: (err) => {
+        error: (err: HttpErrorResponse) => {
           this.showDeleteModal = false;
           if (!err.status || err.status === 0) {
             this.toastService.error('Nie można połączyć się z serwerem. Sprawdź połączenie internetowe.');
           } else if (err.status === 404) {
             this.toastService.error('To ogłoszenie zostało już usunięte.');
-            this.router.navigate(['/']);
+            void this.router.navigate(['/']);
           } else if (err.status === 403) {
             this.toastService.error('Brak uprawnień do usunięcia tego ogłoszenia.');
           } else if (err.status === 409) {
@@ -87,7 +85,7 @@ export class ListingDetailsComponent implements OnInit {
     }
   }
 
-  cancelDelete(): void {
+  public cancelDelete(): void {
     this.showDeleteModal = false;
   }
 }

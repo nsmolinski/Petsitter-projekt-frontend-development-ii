@@ -10,20 +10,20 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './confirm-modal.component.scss',
 })
 export class ConfirmModalComponent {
-  @Input() title = 'Potwierdzenie';
-  @Input() message = 'Czy na pewno chcesz wykonać tę akcję?';
-  @Input() confirmText = 'Potwierdź';
-  @Input() cancelText = 'Anuluj';
-  @Input() isDanger = false;
+  @Input() public title = 'Potwierdzenie';
+  @Input() public message = 'Czy na pewno chcesz wykonać tę akcję?';
+  @Input() public confirmText = 'Potwierdź';
+  @Input() public cancelText = 'Anuluj';
+  @Input() public isDanger = false;
 
-  @Output() confirmed = new EventEmitter<void>();
-  @Output() cancelled = new EventEmitter<void>();
+  @Output() public confirmed = new EventEmitter<void>();
+  @Output() public cancelled = new EventEmitter<void>();
 
-  onConfirm(): void {
+  public onConfirm(): void {
     this.confirmed.emit();
   }
 
-  onCancel(): void {
+  public onCancel(): void {
     this.cancelled.emit();
   }
 }

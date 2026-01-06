@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { AsyncPipe } from '@angular/common';
@@ -9,10 +9,11 @@ import { AsyncPipe } from '@angular/common';
   styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent {
-  constructor(public authService: AuthService, private router: Router) { }
+  public authService = inject(AuthService);
+  public router = inject(Router);
 
-  logout() {
+  public logout(): void {
     this.authService.logout();
-    this.router.navigate(['/']);
+    void this.router.navigate(['/']);
   }
 }

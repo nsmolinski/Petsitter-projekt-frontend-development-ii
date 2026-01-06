@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -17,14 +17,12 @@ export class AuthService {
     private userSubject = new BehaviorSubject<User | null>(this.getUserFromStorage());
     public user$ = this.userSubject.asObservable();
 
-    get user(): User | null {
+    public get user(): User | null {
         return this.userSubject.value;
     }
 
-    constructor(
-        private http: HttpClient,
-        private toastService: ToastService
-    ) { }
+    private http = inject(HttpClient);
+    private toastService = inject(ToastService);
 
     private hasToken(): boolean {
         return !!localStorage.getItem('accessToken');
@@ -32,11 +30,11 @@ export class AuthService {
 
     private getUserFromStorage(): User | null {
         const user = localStorage.getItem('user');
-        
-return user ? JSON.parse(user) as User : null;
+
+        return user ? JSON.parse(user) as User : null;
     }
 
-    login(credentials: LoginCredentials): Observable<LoginResponse> {
+    public login(credentials: LoginCredentials): Observable<LoginResponse> {
         return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials).pipe(
             tap((response: LoginResponse) => {
                 this.isLoggedInSubject.next(true);
@@ -47,11 +45,11 @@ return user ? JSON.parse(user) as User : null;
         );
     }
 
-    register(data: RegisterData): Observable<User> {
+    public register(data: RegisterData): Observable<User> {
         return this.http.post<User>(`${this.apiUrl}/register`, data);
     }
 
-    updateUser(userId: number, userData: UpdateUserData): Observable<User> {
+    public updateUser(userId: number, userData: UpdateUserData): Observable<User> {
         return this.http.patch<User>(`${this.apiUrl}/users/${userId}`, userData).pipe(
             tap((updatedUser: User) => {
                 const currentUser = this.userSubject.value;
@@ -62,7 +60,7 @@ return user ? JSON.parse(user) as User : null;
         );
     }
 
-    logout() {
+    public logout(): void {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('user');
         this.isLoggedInSubject.next(false);

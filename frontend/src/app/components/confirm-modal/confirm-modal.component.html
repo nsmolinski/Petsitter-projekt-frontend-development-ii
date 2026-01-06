@@ -1,5 +1,5 @@
-<div class="modal-overlay" (click)="onCancel()">
-    <div class="modal-content" (click)="$event.stopPropagation()">
+<div class="modal-overlay" (click)="onCancel()" (keydown.escape)="onCancel()" role="button" tabindex="0">
+    <div class="modal-content" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" role="button" tabindex="0">
         <div class="modal-header" [class.danger]="isDanger">
             <mat-icon>{{ isDanger ? 'warning' : 'help_outline' }}</mat-icon>
             <h3>{{ title }}</h3>
