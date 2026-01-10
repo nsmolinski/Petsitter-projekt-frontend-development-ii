@@ -8,11 +8,11 @@
       "phones": [
         {
           "country": "+48",
-          "phone_number": "9329193213"
+          "phoneNumber": "9329193213"
         },
         {
           "country": "+48",
-          "phone_number": "32123213123"
+          "phoneNumber": "32123213123"
         }
       ],
       "id": 1
@@ -25,7 +25,7 @@
       "phones": [
         {
           "country": "+48",
-          "phone_number": "932919321"
+          "phoneNumber": "932919321"
         }
       ],
       "id": 2
@@ -38,7 +38,7 @@
       "phones": [
         {
           "country": "+48",
-          "phone_number": "321321231132"
+          "phoneNumber": "321321231132"
         }
       ],
       "id": 3
@@ -51,7 +51,7 @@
       "phones": [
         {
           "country": "+48",
-          "phone_number": "502758493"
+          "phoneNumber": "502758493"
         }
       ],
       "id": 4
@@ -64,7 +64,7 @@
       "phones": [
         {
           "country": "+48",
-          "phone_number": "312231231123"
+          "phoneNumber": "312231231123"
         }
       ],
       "id": 5
